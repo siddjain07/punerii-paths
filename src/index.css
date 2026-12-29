@@ -125,5 +125,179 @@
 
 /* Range slider styling */
 input[type="range"] {
-  accent-color: #059669;
+  accent-color: var(--theme-accent, #059669);
 }
+
+/* ============================================================================
+   5 Trending Theme Palettes (Light & Night Mode via Tailwind v4 CSS variables)
+   ============================================================================ */
+
+/* 1. Emerald Forest (default) */
+:root[data-theme="emerald"] {
+  --theme-accent: #059669;
+}
+
+/* 2. Oceanic Cyan */
+:root[data-theme="ocean"] {
+  --theme-accent: #0891b2;
+  --color-emerald-50: #ecfeff;
+  --color-emerald-100: #cffafe;
+  --color-emerald-200: #a5f3fc;
+  --color-emerald-300: #67e8f9;
+  --color-emerald-400: #22d3ee;
+  --color-emerald-500: #06b6d4;
+  --color-emerald-600: #0891b2;
+  --color-emerald-700: #0e7490;
+  --color-emerald-800: #155e75;
+  --color-emerald-900: #164e63;
+  --color-emerald-950: #083344;
+  --color-teal-50: #f0f9ff;
+  --color-teal-100: #e0f2fe;
+  --color-teal-200: #bae6fd;
+  --color-teal-300: #7dd3fc;
+  --color-teal-400: #38bdf8;
+  --color-teal-500: #0ea5e9;
+  --color-teal-600: #0284c7;
+  --color-teal-700: #0369a1;
+  --color-teal-800: #075985;
+  --color-teal-900: #0c4a6e;
+  --color-teal-950: #082f49;
+}
+
+/* 3. Midnight Cobalt */
+:root[data-theme="cobalt"] {
+  --theme-accent: #2563eb;
+  --color-emerald-50: #eff6ff;
+  --color-emerald-100: #dbeafe;
+  --color-emerald-200: #bfdbfe;
+  --color-emerald-300: #93c5fd;
+  --color-emerald-400: #60a5fa;
+  --color-emerald-500: #3b82f6;
+  --color-emerald-600: #2563eb;
+  --color-emerald-700: #1d4ed8;
+  --color-emerald-800: #1e40af;
+  --color-emerald-900: #1e3a8a;
+  --color-emerald-950: #172554;
+  --color-teal-50: #eef2ff;
+  --color-teal-100: #e0e7ff;
+  --color-teal-200: #c7d2fe;
+  --color-teal-300: #a5b4fc;
+  --color-teal-400: #818cf8;
+  --color-teal-500: #6366f1;
+  --color-teal-600: #4f46e5;
+  --color-teal-700: #4338ca;
+  --color-teal-800: #3730a3;
+  --color-teal-900: #312e81;
+  --color-teal-950: #1e1b4b;
+}
+
+/* 4. Sunset Terracotta */
+:root[data-theme="sunset"] {
+  --theme-accent: #ea580c;
+  --color-emerald-50: #fff7ed;
+  --color-emerald-100: #ffedd5;
+  --color-emerald-200: #fed7aa;
+  --color-emerald-300: #fdba74;
+  --color-emerald-400: #fb923c;
+  --color-emerald-500: #f97316;
+  --color-emerald-600: #ea580c;
+  --color-emerald-700: #c2410c;
+  --color-emerald-800: #9a3412;
+  --color-emerald-900: #7c2d12;
+  --color-emerald-950: #431407;
+  --color-teal-50: #fffbeb;
+  --color-teal-100: #fef3c7;
+  --color-teal-200: #fde68a;
+  --color-teal-300: #fcd34d;
+  --color-teal-400: #fbbf24;
+  --color-teal-500: #f59e0b;
+  --color-teal-600: #d97706;
+  --color-teal-700: #b45309;
+  --color-teal-800: #92400e;
+  --color-teal-900: #78350f;
+  --color-teal-950: #451a03;
+}
+
+/* 5. Rosewood Berry */
+:root[data-theme="rose"] {
+  --theme-accent: #e11d48;
+  --color-emerald-50: #fff1f2;
+  --color-emerald-100: #ffe4e6;
+  --color-emerald-200: #fecdd3;
+  --color-emerald-300: #fda4af;
+  --color-emerald-400: #fb7185;
+  --color-emerald-500: #f43f5e;
+  --color-emerald-600: #e11d48;
+  --color-emerald-700: #be123c;
+  --color-emerald-800: #9f1239;
+  --color-emerald-900: #881337;
+  --color-emerald-950: #4c0519;
+  --color-teal-50: #fdf2f8;
+  --color-teal-100: #fce7f3;
+  --color-teal-200: #fbcfe8;
+  --color-teal-300: #f9a8d4;
+  --color-teal-400: #f472b6;
+  --color-teal-500: #ec4899;
+  --color-teal-600: #db2777;
+  --color-teal-700: #be185d;
+  --color-teal-800: #9d174d;
+  --color-teal-900: #831843;
+  --color-teal-950: #500724;
+}
+
+/* Adaptive Night Mode Surfaces matching each trending theme */
+html.dark[data-theme="ocean"] .dark\:bg-\[\#04120d\] { background-color: #041218; }
+html.dark[data-theme="ocean"] .dark\:bg-\[\#051610\]\/95 { background-color: rgba(5, 22, 29, 0.95); }
+html.dark[data-theme="ocean"] .dark\:bg-\[\#051610\] { background-color: #05161d; }
+html.dark[data-theme="ocean"] .dark\:bg-\[\#071c14\],
+html.dark[data-theme="ocean"] .dark\:bg-\[\#071c14\]\/70 { background-color: #071e28; }
+html.dark[data-theme="ocean"] .dark\:bg-\[\#082118\] { background-color: #082430; }
+html.dark[data-theme="ocean"] .dark\:bg-\[\#0a261c\],
+html.dark[data-theme="ocean"] .dark\:bg-\[\#0b261c\],
+html.dark[data-theme="ocean"] .dark\:bg-\[\#0b261c\]\/80,
+html.dark[data-theme="ocean"] .dark\:bg-\[\#0b261c\]\/70,
+html.dark[data-theme="ocean"] .dark\:bg-\[\#0b261c\]\/60 { background-color: #0a2a38; }
+html.dark[data-theme="ocean"] .dark\:bg-\[\#05140e\] { background-color: #04141b; }
+html.dark[data-theme="ocean"] .leaflet-container { background: #05161d; }
+
+html.dark[data-theme="cobalt"] .dark\:bg-\[\#04120d\] { background-color: #060c1a; }
+html.dark[data-theme="cobalt"] .dark\:bg-\[\#051610\]\/95 { background-color: rgba(8, 15, 32, 0.95); }
+html.dark[data-theme="cobalt"] .dark\:bg-\[\#051610\] { background-color: #080f20; }
+html.dark[data-theme="cobalt"] .dark\:bg-\[\#071c14\],
+html.dark[data-theme="cobalt"] .dark\:bg-\[\#071c14\]\/70 { background-color: #0b142a; }
+html.dark[data-theme="cobalt"] .dark\:bg-\[\#082118\] { background-color: #0d1833; }
+html.dark[data-theme="cobalt"] .dark\:bg-\[\#0a261c\],
+html.dark[data-theme="cobalt"] .dark\:bg-\[\#0b261c\],
+html.dark[data-theme="cobalt"] .dark\:bg-\[\#0b261c\]\/80,
+html.dark[data-theme="cobalt"] .dark\:bg-\[\#0b261c\]\/70,
+html.dark[data-theme="cobalt"] .dark\:bg-\[\#0b261c\]\/60 { background-color: #101d3c; }
+html.dark[data-theme="cobalt"] .dark\:bg-\[\#05140e\] { background-color: #070d1e; }
+html.dark[data-theme="cobalt"] .leaflet-container { background: #080f20; }
+
+html.dark[data-theme="sunset"] .dark\:bg-\[\#04120d\] { background-color: #170c06; }
+html.dark[data-theme="sunset"] .dark\:bg-\[\#051610\]\/95 { background-color: rgba(27, 14, 7, 0.95); }
+html.dark[data-theme="sunset"] .dark\:bg-\[\#051610\] { background-color: #1b0e07; }
+html.dark[data-theme="sunset"] .dark\:bg-\[\#071c14\],
+html.dark[data-theme="sunset"] .dark\:bg-\[\#071c14\]\/70 { background-color: #231209; }
+html.dark[data-theme="sunset"] .dark\:bg-\[\#082118\] { background-color: #28150b; }
+html.dark[data-theme="sunset"] .dark\:bg-\[\#0a261c\],
+html.dark[data-theme="sunset"] .dark\:bg-\[\#0b261c\],
+html.dark[data-theme="sunset"] .dark\:bg-\[\#0b261c\]\/80,
+html.dark[data-theme="sunset"] .dark\:bg-\[\#0b261c\]\/70,
+html.dark[data-theme="sunset"] .dark\:bg-\[\#0b261c\]\/60 { background-color: #2f190d; }
+html.dark[data-theme="sunset"] .dark\:bg-\[\#05140e\] { background-color: #190d06; }
+html.dark[data-theme="sunset"] .leaflet-container { background: #1b0e07; }
+
+html.dark[data-theme="rose"] .dark\:bg-\[\#04120d\] { background-color: #17080f; }
+html.dark[data-theme="rose"] .dark\:bg-\[\#051610\]\/95 { background-color: rgba(28, 9, 18, 0.95); }
+html.dark[data-theme="rose"] .dark\:bg-\[\#051610\] { background-color: #1c0912; }
+html.dark[data-theme="rose"] .dark\:bg-\[\#071c14\],
+html.dark[data-theme="rose"] .dark\:bg-\[\#071c14\]\/70 { background-color: #250c18; }
+html.dark[data-theme="rose"] .dark\:bg-\[\#082118\] { background-color: #2b0f1c; }
+html.dark[data-theme="rose"] .dark\:bg-\[\#0a261c\],
+html.dark[data-theme="rose"] .dark\:bg-\[\#0b261c\],
+html.dark[data-theme="rose"] .dark\:bg-\[\#0b261c\]\/80,
+html.dark[data-theme="rose"] .dark\:bg-\[\#0b261c\]\/70,
+html.dark[data-theme="rose"] .dark\:bg-\[\#0b261c\]\/60 { background-color: #321221; }
+html.dark[data-theme="rose"] .dark\:bg-\[\#05140e\] { background-color: #1a0810; }
+html.dark[data-theme="rose"] .leaflet-container { background: #1c0912; }

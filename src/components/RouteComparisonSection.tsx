@@ -53,6 +53,43 @@ const ALL_MODES: TransportMode[] = [
   'walk',
 ];
 
+function getCategoryStyle(tag: TravelPreference | null | undefined) {
+  switch (tag) {
+    case 'fastest':
+      return {
+        label: 'FASTEST ROUTE',
+        shortLabel: 'Fastest',
+        badgeClass: 'bg-orange-500 text-white',
+        borderClass: 'border-orange-300 dark:border-orange-700/80',
+        bgClass: 'from-orange-50/80 via-white to-white dark:from-orange-950/35 dark:via-[#071c14] dark:to-[#071c14]',
+      };
+    case 'cheapest':
+      return {
+        label: 'CHEAPEST ROUTE',
+        shortLabel: 'Cheapest',
+        badgeClass: 'bg-emerald-600 text-white',
+        borderClass: 'border-emerald-300 dark:border-emerald-700/80',
+        bgClass: 'from-emerald-50/80 via-white to-white dark:from-emerald-950/35 dark:via-[#071c14] dark:to-[#071c14]',
+      };
+    case 'balanced':
+      return {
+        label: 'BALANCED ROUTE',
+        shortLabel: 'Balanced',
+        badgeClass: 'bg-emerald-700 text-white',
+        borderClass: 'border-emerald-400 dark:border-emerald-600/80',
+        bgClass: 'from-emerald-50/90 via-white to-teal-50/40 dark:from-emerald-950/40 dark:via-[#071c14] dark:to-[#071c14]',
+      };
+    default:
+      return {
+        label: 'CUSTOM ROUTE',
+        shortLabel: 'Selected',
+        badgeClass: 'bg-slate-800 text-white dark:bg-emerald-800',
+        borderClass: 'border-emerald-300 dark:border-emerald-700/80',
+        bgClass: 'from-slate-50 via-white to-emerald-50/40 dark:from-[#0b261c] dark:via-[#071c14] dark:to-[#071c14]',
+      };
+  }
+}
+
 export const RouteComparisonSection: React.FC<RouteComparisonSectionProps> = ({
   originName,
   destinationName,
@@ -283,16 +320,40 @@ export const RouteComparisonSection: React.FC<RouteComparisonSectionProps> = ({
                 </span>
               </div>
 
-              {/* Multimodal Chain */}
-              <div className="mt-3 flex flex-wrap items-center gap-1.5">
-                {route.legs.map((leg, idx) => (
-                  <React.Fragment key={leg.id}>
-                    <ModeBadge mode={leg.mode} compact />
-                    {idx < route.legs.length - 1 && (
-                      <ArrowRight className="h-3 w-3 text-slate-400" />
-                    )}
-                  </React.Fragment>
-                ))}
+              {/* Vehicle Price Distribution */}
+              <div className="mt-3">
+                <div className="mb-1.5 flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  <span>Vehicle Price Distribution</span>
+                  <span>{route.legs.length} leg{route.legs.length > 1 ? 's' : ''}</span>
+                </div>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {route.legs.map((leg, idx) => (
+                    <React.Fragment key={leg.id}>
+                      <div className="flex flex-col items-center rounded-xl border border-slate-200/80 bg-white/95 px-2 py-1.5 text-center shadow-2xs dark:border-emerald-800/70 dark:bg-[#0b261c]/85">
+                        <ModeBadge mode={leg.mode} compact />
+                        <span className="mt-1 text-[11px] font-extrabold text-emerald-700 dark:text-emerald-300">
+                          {leg.fareInr > 0 ? `₹${leg.fareInr}` : '₹0 Free'}
+                        </span>
+                        <span className="text-[10px] font-medium text-slate-400">
+                          {leg.durationMinutes} min
+                        </span>
+                      </div>
+                      {idx < route.legs.length - 1 && (
+                        <ArrowRight className="h-3 w-3 shrink-0 text-slate-400" />
+                      )}
+                    </React.Fragment>
+                  ))}
+                </div>
+
+                {/* Total Transport Summation Strip */}
+                <div className="mt-2.5 flex items-center justify-between gap-2 rounded-xl border border-emerald-200/80 bg-emerald-50/70 px-3 py-1.5 text-[11px] dark:border-emerald-800/70 dark:bg-[#0b261c]/90">
+                  <span className="font-bold text-slate-600 dark:text-slate-300">
+                    Total Summation
+                  </span>
+                  <span className="font-extrabold text-emerald-800 dark:text-emerald-300">
+                    {route.legs.map((l) => `₹${l.fareInr}`).join(' + ')} = ₹{route.totalFareInr}
+                  </span>
+                </div>
               </div>
 
               {/* Weather Note */}
@@ -340,6 +401,208 @@ export const RouteComparisonSection: React.FC<RouteComparisonSectionProps> = ({
           );
         })}
       </div>
+
+      {/* Clear Visual Separation: Selected Category & Vehicle Price Distribution */}
+      {(() => {
+        const activeRoute =
+          allRoutes.find((r) => r.id === selectedRouteId) ??
+          balancedRoute ??
+          allRoutes[0];
+        if (!activeRoute) return null;
+
+        const categoryMeta = getCategoryStyle(activeRoute.primaryTag);
+        const categoryTabOptions: Array<{
+          key: TravelPreference;
+          value: string | null;
+          label: string;
+        }> = [
+          { key: 'fastest', value: fastestRoute?.id ?? null, label: 'Fastest' },
+          { key: 'cheapest', value: cheapestRoute?.id ?? null, label: 'Cheapest' },
+          { key: 'balanced', value: balancedRoute?.id ?? null, label: 'Balanced' },
+        ];
+        const activeTabKey = activeRoute.primaryTag ?? 'custom';
+
+        return (
+          <div
+            id="selected-category-distribution"
+            className="mt-8 border-t-2 border-dashed border-emerald-200/90 pt-8 dark:border-emerald-800/70"
+          >
+            <div className="mb-4 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+              <div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <span
+                    className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider ${categoryMeta.badgeClass}`}
+                  >
+                    {categoryMeta.label}
+                  </span>
+                  <span className="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+                    Separated Cost &amp; Vehicle Breakdown
+                  </span>
+                </div>
+                <h3 className="mt-1 font-display text-xl font-extrabold text-slate-900 dark:text-white">
+                  {activeRoute.title} — Price Distribution by Transport Mode
+                </h3>
+              </div>
+
+              <GlidingPillGroup
+                options={categoryTabOptions}
+                activeKey={activeTabKey}
+                onSelect={(opt) => {
+                  if (typeof opt.value === 'string') onSelectRoute(opt.value);
+                }}
+                containerClassName="relative inline-flex items-center gap-1 rounded-2xl border border-emerald-200 bg-emerald-50/70 p-1 dark:border-emerald-800 dark:bg-[#071c14]"
+                pillClassName="bg-white shadow-sm ring-1 ring-emerald-200/80 dark:bg-emerald-600 dark:ring-0"
+                buttonClassName="rounded-xl px-3 py-1.5 text-xs font-bold"
+                activeTextClassName="text-emerald-800 dark:text-white"
+                inactiveTextClassName="text-slate-600 hover:text-emerald-700 dark:text-slate-300 dark:hover:text-emerald-200"
+              />
+            </div>
+
+            <div
+              className={`rounded-3xl border-2 bg-gradient-to-br p-5 shadow-md ${categoryMeta.borderClass} ${categoryMeta.bgClass}`}
+            >
+              {/* Route Summary Strip */}
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/80 pb-4 dark:border-emerald-800/60">
+                <div>
+                  <p className="text-xs font-medium text-slate-600 dark:text-slate-300">
+                    {activeRoute.subtitle}
+                  </p>
+                  <p className="mt-0.5 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                    {activeRoute.totalTimeMinutes} min • {activeRoute.distanceKm} km •{' '}
+                    {activeRoute.transfers === 0
+                      ? 'Direct (0 transfers)'
+                      : `${activeRoute.transfers} transfer${activeRoute.transfers > 1 ? 's' : ''}`}{' '}
+                    • Walk {activeRoute.walkingDistanceMeters}m
+                  </p>
+                </div>
+
+                <div className="flex items-center gap-2 rounded-2xl border border-emerald-200 bg-white px-3.5 py-2 dark:border-emerald-700/80 dark:bg-[#0b261c]">
+                  <IndianRupee className="h-4 w-4 text-emerald-700 dark:text-emerald-400" />
+                  <div>
+                    <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                      Grand Total
+                    </div>
+                    <div className="font-display text-lg font-extrabold leading-none text-emerald-700 dark:text-emerald-300">
+                      ₹{activeRoute.totalFareInr}
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Individual Vehicle Pricing Cards */}
+              <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                {activeRoute.legs.map((leg, idx) => {
+                  const sharePct =
+                    activeRoute.totalFareInr > 0
+                      ? Math.round((leg.fareInr / activeRoute.totalFareInr) * 100)
+                      : 0;
+                  return (
+                    <div
+                      key={leg.id}
+                      className="flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-4 shadow-2xs dark:border-emerald-800/70 dark:bg-[#0b261c]/80"
+                    >
+                      <div>
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
+                            Stage {idx + 1}
+                          </span>
+                          <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-600 dark:bg-[#071c14] dark:text-emerald-300">
+                            {sharePct}% of fare
+                          </span>
+                        </div>
+
+                        <div className="mt-2.5 flex items-center gap-2.5">
+                          <div
+                            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-white shadow-xs"
+                            style={{ backgroundColor: leg.color }}
+                          >
+                            <ModeIcon mode={leg.mode} className="h-4 w-4" />
+                          </div>
+                          <div className="min-w-0">
+                            <div className="truncate text-sm font-extrabold text-slate-900 dark:text-white">
+                              {leg.label}
+                            </div>
+                            <div className="truncate text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                              {leg.lineOrRoute ?? MODE_META[leg.mode].label}
+                            </div>
+                          </div>
+                        </div>
+
+                        <p className="mt-2.5 truncate text-[11px] font-medium text-slate-500 dark:text-slate-300">
+                          {leg.fromName} → {leg.toName}
+                        </p>
+                      </div>
+
+                      {/* Explicit Individual Price Below Each Vehicle */}
+                      <div className="mt-3 border-t border-slate-100 pt-3 dark:border-emerald-800/60">
+                        <div className="mb-1.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-[#071c14]">
+                          <div
+                            className="h-full rounded-full transition-all duration-300"
+                            style={{
+                              width: `${Math.max(leg.fareInr > 0 ? 8 : 0, sharePct)}%`,
+                              backgroundColor: leg.color,
+                            }}
+                          />
+                        </div>
+                        <div className="flex items-end justify-between">
+                          <div>
+                            <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                              Individual Fare
+                            </div>
+                            <div className="font-display text-lg font-extrabold text-emerald-700 dark:text-emerald-300">
+                              {leg.fareInr > 0 ? `₹${leg.fareInr}` : '₹0 (Free)'}
+                            </div>
+                          </div>
+                          <div className="text-right text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                            {leg.durationMinutes} min • {leg.distanceKm} km
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* Explicit Total Summation Footer */}
+              <div className="mt-4 flex flex-col justify-between gap-3 rounded-2xl border border-emerald-200 bg-emerald-50/80 p-4 dark:border-emerald-700/70 dark:bg-[#0b261c] sm:flex-row sm:items-center">
+                <div className="min-w-0 flex-1">
+                  <div className="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+                    Total Summation of All Transport Modes
+                  </div>
+                  <div className="mt-1 flex flex-wrap items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-slate-200">
+                    {activeRoute.legs.map((leg, i) => (
+                      <React.Fragment key={leg.id}>
+                        <span className="inline-flex items-center gap-1 rounded-lg bg-white px-2 py-1 shadow-2xs dark:bg-[#071c14]">
+                          <span>{MODE_META[leg.mode].shortLabel}:</span>
+                          <span className="text-emerald-700 dark:text-emerald-300">
+                            ₹{leg.fareInr}
+                          </span>
+                        </span>
+                        {i < activeRoute.legs.length - 1 && (
+                          <span className="font-extrabold text-slate-400">+</span>
+                        )}
+                      </React.Fragment>
+                    ))}
+                    <span className="font-extrabold text-slate-400">=</span>
+                    <span className="rounded-xl bg-emerald-700 px-3 py-1 text-sm font-extrabold text-white dark:bg-emerald-500">
+                      ₹{activeRoute.totalFareInr} Total
+                    </span>
+                  </div>
+                </div>
+
+                <HoldToConfirmButton
+                  onConfirm={() => onStartNavigation(activeRoute.id)}
+                  label={`Hold to Start ${categoryMeta.shortLabel}`}
+                  holdingLabel="Starting..."
+                  confirmedLabel="Started!"
+                  icon={<Navigation className="h-4 w-4" />}
+                  className="inline-flex shrink-0 items-center justify-center rounded-xl bg-slate-900 px-4 py-2.5 text-xs font-bold text-white hover:bg-emerald-700 dark:bg-emerald-600 dark:hover:bg-emerald-500"
+                />
+              </div>
+            </div>
+          </div>
+        );
+      })()}
 
       {/* Filters Panel */}
       {showFilters && (
@@ -601,7 +864,12 @@ export const RouteComparisonSection: React.FC<RouteComparisonSectionProps> = ({
                     <div className="flex flex-wrap items-center gap-1.5">
                       {route.legs.map((leg, i) => (
                         <React.Fragment key={leg.id}>
-                          <ModeBadge mode={leg.mode} compact />
+                          <div className="flex flex-col items-center">
+                            <ModeBadge mode={leg.mode} compact />
+                            <span className="mt-0.5 text-[10px] font-bold text-emerald-700 dark:text-emerald-300">
+                              ₹{leg.fareInr}
+                            </span>
+                          </div>
                           {i < route.legs.length - 1 && (
                             <ArrowRight className="h-3 w-3 text-slate-400" />
                           )}
@@ -719,6 +987,16 @@ export const RouteComparisonSection: React.FC<RouteComparisonSectionProps> = ({
                       </div>
                     </div>
                   ))}
+                </div>
+
+                {/* Total Summation Summary in Breakdown */}
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-emerald-200/80 bg-emerald-50/70 px-3.5 py-2.5 text-xs dark:border-emerald-800/70 dark:bg-[#0b261c]/80">
+                  <span className="font-bold text-slate-600 dark:text-slate-300">
+                    Transport Summation ({activeRoute.legs.map((l) => MODE_META[l.mode].shortLabel).join(' + ')})
+                  </span>
+                  <span className="font-extrabold text-emerald-800 dark:text-emerald-300">
+                    {activeRoute.legs.map((l) => `₹${l.fareInr}`).join(' + ')} = ₹{activeRoute.totalFareInr}
+                  </span>
                 </div>
 
                 {/* Convenience Notes */}

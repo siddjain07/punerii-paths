@@ -1,11 +1,15 @@
 import React, { useState } from 'react';
-import { KeyRound, Map, CloudSun, X } from 'lucide-react';
+import { Check, KeyRound, Map, CloudSun, Palette, X } from 'lucide-react';
+import { THEME_PALETTES } from '../data/themePalettes';
+import { ThemePaletteId } from '../types/transit';
 import { HoldToConfirmButton } from './MotionControls';
 
 interface SettingsModalProps {
   isOpen: boolean;
   openWeatherKey: string;
   mapboxToken: string;
+  themePalette: ThemePaletteId;
+  onChangeThemePalette: (palette: ThemePaletteId) => void;
   onClose: () => void;
   onSave: (openWeatherKey: string, mapboxToken: string) => void;
 }
@@ -14,6 +18,8 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
   isOpen,
   openWeatherKey,
   mapboxToken,
+  themePalette,
+  onChangeThemePalette,
   onClose,
   onSave,
 }) => {
@@ -49,6 +55,40 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
         </p>
 
         <div className="mt-5 space-y-4">
+          <div>
+            <label className="mb-2 flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-emerald-100">
+              <Palette className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+              Trending Color Shade (Light &amp; Night)
+            </label>
+            <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
+              {THEME_PALETTES.map((palette) => {
+                const isSelected = palette.id === themePalette;
+                return (
+                  <button
+                    key={palette.id}
+                    type="button"
+                    onClick={() => onChangeThemePalette(palette.id)}
+                    className={`flex items-center gap-2 rounded-xl border px-2.5 py-2 text-left transition-all ${
+                      isSelected
+                        ? 'border-emerald-600 bg-emerald-50 text-emerald-900 dark:border-emerald-400 dark:bg-emerald-900/60 dark:text-white'
+                        : 'border-emerald-200/80 bg-white text-slate-700 hover:bg-emerald-50/50 dark:border-emerald-800/70 dark:bg-[#05140e] dark:text-slate-200'
+                    }`}
+                  >
+                    <span
+                      className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md text-white shadow-xs"
+                      style={{
+                        background: `linear-gradient(135deg, ${palette.primaryHex}, ${palette.secondaryHex})`,
+                      }}
+                    >
+                      {isSelected && <Check className="h-3 w-3" />}
+                    </span>
+                    <span className="truncate text-xs font-bold">{palette.name}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
           <div>
             <label className="mb-1.5 flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-emerald-100">
               <CloudSun className="h-4 w-4 text-amber-500" />

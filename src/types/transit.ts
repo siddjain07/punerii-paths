@@ -1,5 +1,7 @@
 export type PageId = 'home' | 'compare' | 'navigation' | 'weather' | 'darshan';
 
+export type ThemePaletteId = 'emerald' | 'ocean' | 'cobalt' | 'sunset' | 'rose';
+
 export type TravelPreference = 'fastest' | 'cheapest' | 'balanced';
 
 export type TransportMode =

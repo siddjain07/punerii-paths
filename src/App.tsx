@@ -9,6 +9,7 @@ import {
   NavigationState,
   PageId,
   RouteFilters,
+  ThemePaletteId,
   TravelPreference,
   WeatherCondition,
   WeatherData,
@@ -86,6 +87,13 @@ export function App() {
     if (saved === 'light') return false;
     return window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false;
   });
+  const [themePalette, setThemePalette] = useState<ThemePaletteId>(() => {
+    const saved = localStorage.getItem('puneripaths_palette') as ThemePaletteId | null;
+    if (saved && ['emerald', 'ocean', 'cobalt', 'sunset', 'rose'].includes(saved)) {
+      return saved;
+    }
+    return 'emerald';
+  });
   const [isLiveGps, setIsLiveGps] = useState(false);
   const [gpsLabel, setGpsLabel] = useState('Pune Central (Demo GPS)');
   const [showMetroLines, setShowMetroLines] = useState(true);
@@ -95,6 +103,11 @@ export function App() {
     document.documentElement.classList.toggle('dark', isDarkMode);
     localStorage.setItem('puneripaths_theme', isDarkMode ? 'dark' : 'light');
   }, [isDarkMode]);
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', themePalette);
+    localStorage.setItem('puneripaths_palette', themePalette);
+  }, [themePalette]);
 
   useEffect(() => {
     const onHashChange = () => {
@@ -474,8 +487,10 @@ export function App() {
         gpsLabel={gpsLabel}
         isLiveGps={isLiveGps}
         isDarkMode={isDarkMode}
+        themePalette={themePalette}
         onNavigate={navigateTo}
         onToggleDarkMode={() => setIsDarkMode((prev) => !prev)}
+        onChangeThemePalette={setThemePalette}
         onRequestGps={handleRequestGps}
         onOpenSettings={() => setIsSettingsOpen(true)}
       />
@@ -611,6 +626,8 @@ export function App() {
         isOpen={isSettingsOpen}
         openWeatherKey={openWeatherKey}
         mapboxToken={mapboxToken}
+        themePalette={themePalette}
+        onChangeThemePalette={setThemePalette}
         onClose={() => setIsSettingsOpen(false)}
         onSave={(owm, mb) => {
           setOpenWeatherKey(owm);
