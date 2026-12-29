@@ -165,13 +165,52 @@ export function createScenarioWeather(scenario: WeatherCondition): WeatherData {
   }
 }
 
+const WEATHER_CACHE_KEY = 'puneripaths_weather_cache';
+const WEATHER_CACHE_TTL_MS = 5 * 60 * 1000;
+
+export function getCachedPuneWeather(): WeatherData | null {
+  try {
+    const raw = sessionStorage.getItem(WEATHER_CACHE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as { timestamp: number; data: WeatherData };
+    if (Date.now() - parsed.timestamp <= WEATHER_CACHE_TTL_MS && parsed.data) {
+      return parsed.data;
+    }
+  } catch {
+    // Ignore storage errors
+  }
+  return null;
+}
+
+function cachePuneWeather(data: WeatherData): WeatherData {
+  try {
+    sessionStorage.setItem(
+      WEATHER_CACHE_KEY,
+      JSON.stringify({ timestamp: Date.now(), data })
+    );
+  } catch {
+    // Ignore storage errors
+  }
+  return data;
+}
+
+async function fetchWithTimeout(url: string, timeoutMs = 3500): Promise<Response> {
+  const controller = new AbortController();
+  const timer = window.setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(url, { signal: controller.signal });
+  } finally {
+    window.clearTimeout(timer);
+  }
+}
+
 export async function fetchLivePuneWeather(
   openWeatherApiKey?: string
 ): Promise<WeatherData> {
   // 1. Use OpenWeatherMap if user configured an API key
   if (openWeatherApiKey && openWeatherApiKey.trim().length > 8) {
     try {
-      const res = await fetch(
+      const res = await fetchWithTimeout(
         `https://api.openweathermap.org/data/2.5/weather?lat=${PUNE_LAT}&lon=${PUNE_LNG}&units=metric&appid=${encodeURIComponent(
           openWeatherApiKey.trim()
         )}`
@@ -192,22 +231,24 @@ export async function fetchLivePuneWeather(
         else if (temp >= 36) condition = 'extreme-heat';
         else if (weatherId > 800) condition = 'partly-cloudy';
 
-        return decorateWeatherAdvisory({
-          temperatureC: Math.round(temp),
-          feelsLikeC: Math.round(feels),
-          condition,
-          conditionLabel: String(data.weather?.[0]?.description ?? 'Clear')
-            .replace(/\b\w/g, (c) => c.toUpperCase()),
-          rainProbability: isHeavyRain ? 90 : isRain ? 70 : 12,
-          windSpeedKmh: Math.round(windKmh),
-          humidity: Math.round(humidity),
-          smartSuggestion: '',
-          source: 'openweathermap',
-          updatedAt: new Date().toLocaleTimeString([], {
-            hour: '2-digit',
-            minute: '2-digit',
-          }),
-        });
+        return cachePuneWeather(
+          decorateWeatherAdvisory({
+            temperatureC: Math.round(temp),
+            feelsLikeC: Math.round(feels),
+            condition,
+            conditionLabel: String(data.weather?.[0]?.description ?? 'Clear')
+              .replace(/\b\w/g, (c) => c.toUpperCase()),
+            rainProbability: isHeavyRain ? 90 : isRain ? 70 : 12,
+            windSpeedKmh: Math.round(windKmh),
+            humidity: Math.round(humidity),
+            smartSuggestion: '',
+            source: 'openweathermap',
+            updatedAt: new Date().toLocaleTimeString([], {
+              hour: '2-digit',
+              minute: '2-digit',
+            }),
+          })
+        );
       }
     } catch {
       // Fallback to Open-Meteo
@@ -216,21 +257,23 @@ export async function fetchLivePuneWeather(
 
   // 2. Open-Meteo live free weather API for Pune (no API key required)
   try {
-    const res = await fetch(
+    const res = await fetchWithTimeout(
       `https://api.open-meteo.com/v1/forecast?latitude=${PUNE_LAT}&longitude=${PUNE_LNG}&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m&hourly=precipitation_probability&forecast_days=1&timezone=Asia%2FKolkata`
     );
     if (res.ok) {
       const data = await res.json();
       const cur = data.current;
       const rainProb = Number(data.hourly?.precipitation_probability?.[0] ?? 15);
-      return buildWeatherFromMetrics(
-        Number(cur.temperature_2m ?? 26),
-        Number(cur.apparent_temperature ?? 26),
-        rainProb,
-        Number(cur.wind_speed_10m ?? 12),
-        Number(cur.relative_humidity_2m ?? 50),
-        Number(cur.weather_code ?? 1),
-        'open-meteo'
+      return cachePuneWeather(
+        buildWeatherFromMetrics(
+          Number(cur.temperature_2m ?? 26),
+          Number(cur.apparent_temperature ?? 26),
+          rainProb,
+          Number(cur.wind_speed_10m ?? 12),
+          Number(cur.relative_humidity_2m ?? 50),
+          Number(cur.weather_code ?? 1),
+          'open-meteo'
+        )
       );
     }
   } catch {

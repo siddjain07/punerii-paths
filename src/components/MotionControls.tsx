@@ -31,7 +31,7 @@ export const SquashToggleButton: React.FC<SquashToggleButtonProps> = ({
       setAnimating(true);
     });
     if (timerRef.current) window.clearTimeout(timerRef.current);
-    timerRef.current = window.setTimeout(() => setAnimating(false), 430);
+    timerRef.current = window.setTimeout(() => setAnimating(false), 290);
     onClick?.(e);
   };
 
@@ -71,7 +71,7 @@ export const HoldToConfirmButton: React.FC<HoldToConfirmButtonProps> = ({
   label,
   holdingLabel = 'Hold to confirm...',
   confirmedLabel = 'Confirmed!',
-  holdDurationMs = 750,
+  holdDurationMs = 450,
   disabled = false,
   className = '',
   fillClassName = 'bg-white/25',
@@ -123,7 +123,7 @@ export const HoldToConfirmButton: React.FC<HoldToConfirmButtonProps> = ({
         confirmedResetRef.current = window.setTimeout(() => {
           setJustConfirmed(false);
           setProgress(0);
-        }, 900);
+        }, 450);
         return;
       }
 
@@ -277,7 +277,7 @@ export function GlidingPillGroup<T extends string | number | null>({
             type="button"
             onClick={() => {
               setSquashKey(opt.key);
-              window.setTimeout(() => setSquashKey(null), 430);
+              window.setTimeout(() => setSquashKey(null), 290);
               onSelect(opt);
             }}
             className={`relative z-10 transition-colors active:scale-x-105 active:scale-y-95 ${buttonClassName} ${
@@ -310,7 +310,7 @@ export const ButtonToProgress: React.FC<ButtonToProgressProps> = ({
   progressLabel = 'Confirming...',
   icon,
   onConfirmAction,
-  durationMs = 680,
+  durationMs = 380,
   className = '',
 }) => {
   const [phase, setPhase] = useState<'idle' | 'progress' | 'done'>('idle');
@@ -343,7 +343,7 @@ export const ButtonToProgress: React.FC<ButtonToProgressProps> = ({
         resetRef.current = window.setTimeout(() => {
           setPhase('idle');
           setPercent(0);
-        }, 700);
+        }, 350);
         return;
       }
 

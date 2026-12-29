@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
 import { PUNE_LOCATIONS } from './data/puneLocations';
 import {
   PMPML_BUS_STOPS,
@@ -25,17 +25,47 @@ import {
 import {
   createScenarioWeather,
   fetchLivePuneWeather,
+  getCachedPuneWeather,
 } from './utils/weatherService';
 import { Header } from './components/Header';
 import { HeroPlanner } from './components/HeroPlanner';
 import { HomeServicesHub } from './components/HomeServicesHub';
 import { PageHeaderBar } from './components/PageHeaderBar';
-import { RouteComparisonSection } from './components/RouteComparisonSection';
-import { LiveNavigationSection } from './components/LiveNavigationSection';
-import { WeatherSection } from './components/WeatherSection';
-import { PuneDarshanSection } from './components/PuneDarshanSection';
-import { SettingsModal } from './components/SettingsModal';
 import { Footer } from './components/Footer';
+
+const RouteComparisonSection = lazy(() =>
+  import('./components/RouteComparisonSection').then((m) => ({
+    default: m.RouteComparisonSection,
+  }))
+);
+const LiveNavigationSection = lazy(() =>
+  import('./components/LiveNavigationSection').then((m) => ({
+    default: m.LiveNavigationSection,
+  }))
+);
+const WeatherSection = lazy(() =>
+  import('./components/WeatherSection').then((m) => ({
+    default: m.WeatherSection,
+  }))
+);
+const PuneDarshanSection = lazy(() =>
+  import('./components/PuneDarshanSection').then((m) => ({
+    default: m.PuneDarshanSection,
+  }))
+);
+const SettingsModal = lazy(() =>
+  import('./components/SettingsModal').then((m) => ({
+    default: m.SettingsModal,
+  }))
+);
+
+function PageSectionLoader() {
+  return (
+    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      <div className="h-48 animate-pulse rounded-3xl border border-emerald-200/70 bg-emerald-50/50 dark:border-emerald-900/60 dark:bg-[#071c14]" />
+    </div>
+  );
+}
 
 const VALID_PAGES: PageId[] = [
   'home',
@@ -75,8 +105,8 @@ export function App() {
   const [mapboxToken, setMapboxToken] = useState<string>(() => {
     return localStorage.getItem('puneripaths_mapbox_token') ?? '';
   });
-  const [weather, setWeather] = useState<WeatherData>(() =>
-    createScenarioWeather('partly-cloudy')
+  const [weather, setWeather] = useState<WeatherData>(
+    () => getCachedPuneWeather() ?? createScenarioWeather('partly-cloudy')
   );
   const [isWeatherLoading, setIsWeatherLoading] = useState(false);
 
@@ -137,16 +167,26 @@ export function App() {
     [destinationId]
   );
 
-  // Fetch live Pune weather on mount or key update
-  const refreshLiveWeather = useCallback(async () => {
-    setIsWeatherLoading(true);
-    const live = await fetchLivePuneWeather(openWeatherKey);
-    setWeather(live);
-    setIsWeatherLoading(false);
-  }, [openWeatherKey]);
+  // Fetch live Pune weather on mount or key update (uses 5-min session cache for fast reloads)
+  const refreshLiveWeather = useCallback(
+    async (force = false) => {
+      if (!force) {
+        const cached = getCachedPuneWeather();
+        if (cached) {
+          setWeather(cached);
+          return;
+        }
+      }
+      setIsWeatherLoading(true);
+      const live = await fetchLivePuneWeather(openWeatherKey);
+      setWeather(live);
+      setIsWeatherLoading(false);
+    },
+    [openWeatherKey]
+  );
 
   useEffect(() => {
-    void refreshLiveWeather();
+    void refreshLiveWeather(false);
   }, [refreshLiveWeather]);
 
   // Compute routes
@@ -540,102 +580,108 @@ export function App() {
           />
         )}
 
-        {activePage === 'compare' && (
-          <RouteComparisonSection
-            originName={origin.name}
-            destinationName={destination.name}
-            allRoutes={allRoutes}
-            filteredRoutes={filteredRoutes}
-            selectedRouteId={activeRoute?.id ?? ''}
-            preference={preference}
-            filters={filters}
-            onSelectRoute={setSelectedRouteId}
-            onStartNavigation={(id) => handleStartNavigation(id)}
-            onUpdateFilters={setFilters}
-            onResetFilters={() => setFilters(DEFAULT_FILTERS)}
-          />
-        )}
+        <Suspense fallback={<PageSectionLoader />}>
+          {activePage === 'compare' && (
+            <RouteComparisonSection
+              originName={origin.name}
+              destinationName={destination.name}
+              allRoutes={allRoutes}
+              filteredRoutes={filteredRoutes}
+              selectedRouteId={activeRoute?.id ?? ''}
+              preference={preference}
+              filters={filters}
+              onSelectRoute={setSelectedRouteId}
+              onStartNavigation={(id) => handleStartNavigation(id)}
+              onUpdateFilters={setFilters}
+              onResetFilters={() => setFilters(DEFAULT_FILTERS)}
+            />
+          )}
 
-        {activePage === 'navigation' && (
-          <LiveNavigationSection
-            route={activeRoute}
-            allRoutes={allRoutes}
-            alternativeRoutes={alternativeRoutes}
-            locations={PUNE_LOCATIONS}
-            originId={originId}
-            destinationId={destinationId}
-            originCoords={origin.coordinates}
-            originName={origin.name}
-            destinationCoords={destination.coordinates}
-            destinationName={destination.name}
-            navState={navState}
-            nearbyMetro={nearbyMetro}
-            nearbyBus={nearbyBus}
-            showMetroLines={showMetroLines}
-            mapboxToken={mapboxToken}
-            onChangeOrigin={setOriginId}
-            onChangeDestination={setDestinationId}
-            onSelectRoute={setSelectedRouteId}
-            onToggleMetroLines={() => setShowMetroLines((v) => !v)}
-            onStartNavigation={() => handleStartNavigation()}
-            onPauseResume={() =>
-              setNavState((prev) => ({ ...prev, isPaused: !prev.isPaused }))
-            }
-            onStopNavigation={() =>
-              setNavState((prev) => ({
-                ...prev,
-                isActive: false,
-                isPaused: false,
-                isDeviated: false,
-              }))
-            }
-            onAdvanceStep={() =>
-              updateProgressAlongRoute(
-                navState.progressRatio >= 0.95 ? 0 : navState.progressRatio + 0.25
-              )
-            }
-            onSimulateDeviation={handleSimulateDeviation}
-            onSwitchAlternative={handleSwitchAlternative}
-            onDetectRealGps={handleRequestGps}
-          />
-        )}
+          {activePage === 'navigation' && (
+            <LiveNavigationSection
+              route={activeRoute}
+              allRoutes={allRoutes}
+              alternativeRoutes={alternativeRoutes}
+              locations={PUNE_LOCATIONS}
+              originId={originId}
+              destinationId={destinationId}
+              originCoords={origin.coordinates}
+              originName={origin.name}
+              destinationCoords={destination.coordinates}
+              destinationName={destination.name}
+              navState={navState}
+              nearbyMetro={nearbyMetro}
+              nearbyBus={nearbyBus}
+              showMetroLines={showMetroLines}
+              mapboxToken={mapboxToken}
+              onChangeOrigin={setOriginId}
+              onChangeDestination={setDestinationId}
+              onSelectRoute={setSelectedRouteId}
+              onToggleMetroLines={() => setShowMetroLines((v) => !v)}
+              onStartNavigation={() => handleStartNavigation()}
+              onPauseResume={() =>
+                setNavState((prev) => ({ ...prev, isPaused: !prev.isPaused }))
+              }
+              onStopNavigation={() =>
+                setNavState((prev) => ({
+                  ...prev,
+                  isActive: false,
+                  isPaused: false,
+                  isDeviated: false,
+                }))
+              }
+              onAdvanceStep={() =>
+                updateProgressAlongRoute(
+                  navState.progressRatio >= 0.95 ? 0 : navState.progressRatio + 0.25
+                )
+              }
+              onSimulateDeviation={handleSimulateDeviation}
+              onSwitchAlternative={handleSwitchAlternative}
+              onDetectRealGps={handleRequestGps}
+            />
+          )}
 
-        {activePage === 'weather' && (
-          <WeatherSection
-            weather={weather}
-            isLoading={isWeatherLoading}
-            onRefreshLive={refreshLiveWeather}
-            onSelectScenario={(scenario: WeatherCondition) =>
-              setWeather(createScenarioWeather(scenario))
-            }
-            onOpenCompare={() => navigateTo('compare')}
-          />
-        )}
+          {activePage === 'weather' && (
+            <WeatherSection
+              weather={weather}
+              isLoading={isWeatherLoading}
+              onRefreshLive={() => void refreshLiveWeather(true)}
+              onSelectScenario={(scenario: WeatherCondition) =>
+                setWeather(createScenarioWeather(scenario))
+              }
+              onOpenCompare={() => navigateTo('compare')}
+            />
+          )}
 
-        {activePage === 'darshan' && (
-          <PuneDarshanSection
-            userPosition={navState.userPosition}
-            onSelectStopAsDestination={handleSelectDarshanDestination}
-          />
-        )}
+          {activePage === 'darshan' && (
+            <PuneDarshanSection
+              userPosition={navState.userPosition}
+              onSelectStopAsDestination={handleSelectDarshanDestination}
+            />
+          )}
+        </Suspense>
       </main>
 
       <Footer onNavigate={navigateTo} />
 
-      <SettingsModal
-        isOpen={isSettingsOpen}
-        openWeatherKey={openWeatherKey}
-        mapboxToken={mapboxToken}
-        themePalette={themePalette}
-        onChangeThemePalette={setThemePalette}
-        onClose={() => setIsSettingsOpen(false)}
-        onSave={(owm, mb) => {
-          setOpenWeatherKey(owm);
-          setMapboxToken(mb);
-          localStorage.setItem('puneripaths_owm_key', owm);
-          localStorage.setItem('puneripaths_mapbox_token', mb);
-        }}
-      />
+      {isSettingsOpen && (
+        <Suspense fallback={null}>
+          <SettingsModal
+            isOpen={isSettingsOpen}
+            openWeatherKey={openWeatherKey}
+            mapboxToken={mapboxToken}
+            themePalette={themePalette}
+            onChangeThemePalette={setThemePalette}
+            onClose={() => setIsSettingsOpen(false)}
+            onSave={(owm, mb) => {
+              setOpenWeatherKey(owm);
+              setMapboxToken(mb);
+              localStorage.setItem('puneripaths_owm_key', owm);
+              localStorage.setItem('puneripaths_mapbox_token', mb);
+            }}
+          />
+        </Suspense>
+      )}
     </div>
   );
 }

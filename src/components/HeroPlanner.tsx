@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import {
   ArrowLeftRight,
   ArrowRight,
@@ -25,7 +25,12 @@ import {
 } from '../types/transit';
 import { haversineKm } from '../utils/routingEngine';
 import { ButtonToProgress, SquashToggleButton } from './MotionControls';
-import { HeroBackgroundMap } from './HeroBackgroundMap';
+
+const HeroBackgroundMap = lazy(() =>
+  import('./HeroBackgroundMap').then((m) => ({
+    default: m.HeroBackgroundMap,
+  }))
+);
 
 import shaniwarWadaImg from '../assets/places/shaniwar-wada.jpg';
 import sarasBaugImg from '../assets/places/saras-baug.jpg';
@@ -141,12 +146,14 @@ export const HeroPlanner: React.FC<HeroPlannerProps> = ({
     >
       {/* Live Atmospheric Pune Map in the Background */}
       <div className="absolute inset-0 z-0 opacity-60">
-        <HeroBackgroundMap
-          originCoords={originCoords}
-          destinationCoords={destinationCoords}
-          activeRoute={activeRoute}
-          mapboxToken={mapboxToken}
-        />
+        <Suspense fallback={null}>
+          <HeroBackgroundMap
+            originCoords={originCoords}
+            destinationCoords={destinationCoords}
+            activeRoute={activeRoute}
+            mapboxToken={mapboxToken}
+          />
+        </Suspense>
       </div>
 
       {/* Rich Forest-Green Scenic Editorial Scrim over Pune Map */}
@@ -401,7 +408,8 @@ export const HeroPlanner: React.FC<HeroPlannerProps> = ({
                     <img
                       src={place.image}
                       alt={place.title}
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
+                      decoding="async"
+                      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-110"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#03120c]/95 via-[#03120c]/35 to-transparent" />
 
