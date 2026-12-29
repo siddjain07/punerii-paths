@@ -137,7 +137,7 @@ export const HeroPlanner: React.FC<HeroPlannerProps> = ({
   return (
     <section
       id="planner"
-      className="relative overflow-hidden border-b border-slate-200 bg-slate-950 text-white dark:border-slate-800"
+      className="relative overflow-hidden border-b border-emerald-900/30 bg-[#04140e] text-white"
     >
       {/* Live Atmospheric Pune Map in the Background */}
       <div className="absolute inset-0 z-0 opacity-60">
@@ -149,29 +149,29 @@ export const HeroPlanner: React.FC<HeroPlannerProps> = ({
         />
       </div>
 
-      {/* Scenic Editorial Scrim over Pune Map (ensures crisp readability in Day & Night mode) */}
-      <div className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-r from-slate-950/90 via-slate-950/65 to-slate-950/75" />
-      <div className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-t from-slate-950 via-transparent to-slate-950/45" />
+      {/* Rich Forest-Green Scenic Editorial Scrim over Pune Map */}
+      <div className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-r from-[#03120c]/92 via-[#041c13]/70 to-[#052318]/78" />
+      <div className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-t from-[#03120c] via-transparent to-[#03120c]/45" />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 pb-8 pt-10 sm:px-6 sm:pt-14 lg:px-8">
         {/* Top Split: Left Editorial Hero + Right Floating "Where to next?" Planner Card */}
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
           {/* Left Column */}
           <div className="lg:col-span-7">
-            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-purple-200 backdrop-blur-md">
-              <Sparkles className="h-3.5 w-3.5 text-orange-400" />
+            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-950/60 px-3.5 py-1.5 text-xs font-semibold text-emerald-200 backdrop-blur-md">
+              <Sparkles className="h-3.5 w-3.5 text-emerald-400" />
               <span>PUNE&apos;S SMART MULTIMODAL TRANSIT</span>
             </div>
 
             <h1 className="font-display text-4xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl">
               Journeys Across{' '}
-              <span className="bg-gradient-to-r from-purple-300 via-orange-300 to-amber-300 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-emerald-300 via-green-200 to-teal-300 bg-clip-text text-transparent">
                 Pune
               </span>{' '}
               That Move With You
             </h1>
 
-            <p className="mt-4 max-w-xl text-sm leading-relaxed text-slate-200 sm:text-base">
+            <p className="mt-4 max-w-xl text-sm leading-relaxed text-emerald-50/85 sm:text-base">
               Compare Pune Metro, PMPML buses, autos, cabs, two-wheelers &amp;
               walking side by side. Tap any iconic Pune destination below to
               open a live default route directly from your current location.
@@ -182,7 +182,7 @@ export const HeroPlanner: React.FC<HeroPlannerProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigate('compare')}
-                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-purple-600 to-orange-500 px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-purple-900/40 transition-transform hover:scale-[1.02] active:scale-95"
+                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-emerald-600 via-emerald-500 to-teal-500 px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-emerald-950/50 transition-transform hover:scale-[1.02] active:scale-95"
               >
                 <span>Compare Routes</span>
                 <ArrowRight className="h-4 w-4" />
@@ -191,9 +191,9 @@ export const HeroPlanner: React.FC<HeroPlannerProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigate('darshan')}
-                className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-5 py-2.5 text-sm font-semibold text-white backdrop-blur-md transition-colors hover:bg-white/20 active:scale-95"
+                className="inline-flex items-center gap-2 rounded-full border border-emerald-300/30 bg-emerald-950/50 px-5 py-2.5 text-sm font-semibold text-emerald-100 backdrop-blur-md transition-colors hover:border-emerald-300/60 hover:bg-emerald-900/60 active:scale-95"
               >
-                <Compass className="h-4 w-4 text-orange-300" />
+                <Compass className="h-4 w-4 text-emerald-300" />
                 <span>Pune Darshan</span>
               </button>
             </div>
@@ -202,16 +202,16 @@ export const HeroPlanner: React.FC<HeroPlannerProps> = ({
             <button
               type="button"
               onClick={() => onNavigate('weather')}
-              className={`mt-6 inline-flex max-w-xl items-center gap-2.5 rounded-2xl border px-4 py-2.5 text-left text-xs backdrop-blur-md transition-colors hover:border-purple-400/50 ${
+              className={`mt-6 inline-flex max-w-xl items-center gap-2.5 rounded-2xl border px-4 py-2.5 text-left text-xs backdrop-blur-md transition-colors hover:border-emerald-400/60 ${
                 isRain
                   ? 'border-amber-400/40 bg-amber-950/60 text-amber-100'
-                  : 'border-white/15 bg-white/10 text-slate-100'
+                  : 'border-emerald-400/25 bg-emerald-950/55 text-emerald-50'
               }`}
             >
               {isRain ? (
                 <CloudRain className="h-4 w-4 shrink-0 text-amber-300" />
               ) : (
-                <Sun className="h-4 w-4 shrink-0 text-orange-300" />
+                <Sun className="h-4 w-4 shrink-0 text-amber-300" />
               )}
               <span>
                 <strong className="font-bold">
@@ -224,20 +224,20 @@ export const HeroPlanner: React.FC<HeroPlannerProps> = ({
 
           {/* Right Column: Floating Glassmorphic "Where to next?" Planner Card */}
           <div className="lg:col-span-5">
-            <div className="rounded-3xl border border-white/20 bg-slate-950/75 p-5 shadow-2xl shadow-black/50 backdrop-blur-xl sm:p-6">
-              <div className="mb-4 flex items-center justify-between border-b border-white/10 pb-3">
+            <div className="rounded-3xl border border-emerald-400/25 bg-[#051a12]/80 p-5 shadow-2xl shadow-black/50 backdrop-blur-xl sm:p-6">
+              <div className="mb-4 flex items-center justify-between border-b border-emerald-400/15 pb-3">
                 <div>
                   <h2 className="font-display text-lg font-extrabold text-white">
                     Where to next?
                   </h2>
-                  <p className="text-xs text-slate-300">
+                  <p className="text-xs text-emerald-200/80">
                     Plan your Pune multimodal route
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={onUseCurrentLocation}
-                  className="inline-flex items-center gap-1 rounded-full border border-purple-400/40 bg-purple-500/20 px-2.5 py-1 text-[11px] font-bold text-purple-200 hover:bg-purple-500/30"
+                  className="inline-flex items-center gap-1 rounded-full border border-emerald-400/40 bg-emerald-500/20 px-2.5 py-1 text-[11px] font-bold text-emerald-200 hover:bg-emerald-500/30"
                 >
                   <LocateFixed className="h-3 w-3" />
                   <span>Use GPS</span>
@@ -249,7 +249,7 @@ export const HeroPlanner: React.FC<HeroPlannerProps> = ({
                 <div>
                   <label
                     htmlFor="origin-select"
-                    className="mb-1 block text-[11px] font-bold uppercase tracking-wider text-slate-400"
+                    className="mb-1 block text-[11px] font-bold uppercase tracking-wider text-emerald-200/70"
                   >
                     From (Current / Start)
                   </label>
@@ -259,13 +259,13 @@ export const HeroPlanner: React.FC<HeroPlannerProps> = ({
                       id="origin-select"
                       value={originId}
                       onChange={(e) => onChangeOrigin(e.target.value)}
-                      className="w-full appearance-none rounded-2xl border border-white/15 bg-white/10 py-2.5 pl-10 pr-4 text-xs font-semibold text-white transition-colors focus:border-purple-400 focus:bg-slate-900 focus:outline-none sm:text-sm"
+                      className="w-full appearance-none rounded-2xl border border-emerald-400/20 bg-emerald-950/50 py-2.5 pl-10 pr-4 text-xs font-semibold text-white transition-colors focus:border-emerald-400 focus:bg-[#051a12] focus:outline-none sm:text-sm"
                     >
                       {locations.map((loc) => (
                         <option
                           key={loc.id}
                           value={loc.id}
-                          className="bg-slate-900 text-white"
+                          className="bg-[#051a12] text-white"
                         >
                           {loc.name} — {loc.area}
                         </option>
@@ -276,40 +276,40 @@ export const HeroPlanner: React.FC<HeroPlannerProps> = ({
 
                 {/* Swap Row */}
                 <div className="flex items-center justify-between gap-2">
-                  <div className="h-px flex-1 bg-white/10" />
+                  <div className="h-px flex-1 bg-emerald-400/15" />
                   <SquashToggleButton
                     type="button"
                     onClick={onSwapLocations}
-                    className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-slate-200 hover:border-purple-400 hover:bg-purple-600/30 hover:text-white"
+                    className="flex h-9 w-9 items-center justify-center rounded-xl border border-emerald-400/25 bg-emerald-950/60 text-emerald-200 hover:border-emerald-400 hover:bg-emerald-700/50 hover:text-white"
                     title="Swap starting point and destination"
                     aria-label="Swap starting point and destination"
                   >
                     <ArrowLeftRight className="h-4 w-4" />
                   </SquashToggleButton>
-                  <div className="h-px flex-1 bg-white/10" />
+                  <div className="h-px flex-1 bg-emerald-400/15" />
                 </div>
 
                 {/* Destination */}
                 <div>
                   <label
                     htmlFor="destination-select"
-                    className="mb-1 block text-[11px] font-bold uppercase tracking-wider text-slate-400"
+                    className="mb-1 block text-[11px] font-bold uppercase tracking-wider text-emerald-200/70"
                   >
                     To (Destination in Pune)
                   </label>
                   <div className="relative">
-                    <MapPin className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-orange-400" />
+                    <MapPin className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-amber-400" />
                     <select
                       id="destination-select"
                       value={destinationId}
                       onChange={(e) => onChangeDestination(e.target.value)}
-                      className="w-full appearance-none rounded-2xl border border-white/15 bg-white/10 py-2.5 pl-10 pr-4 text-xs font-semibold text-white transition-colors focus:border-orange-400 focus:bg-slate-900 focus:outline-none sm:text-sm"
+                      className="w-full appearance-none rounded-2xl border border-emerald-400/20 bg-emerald-950/50 py-2.5 pl-10 pr-4 text-xs font-semibold text-white transition-colors focus:border-emerald-400 focus:bg-[#051a12] focus:outline-none sm:text-sm"
                     >
                       {locations.map((loc) => (
                         <option
                           key={loc.id}
                           value={loc.id}
-                          className="bg-slate-900 text-white"
+                          className="bg-[#051a12] text-white"
                         >
                           {loc.name} — {loc.area}
                         </option>
@@ -325,14 +325,14 @@ export const HeroPlanner: React.FC<HeroPlannerProps> = ({
                     progressLabel="Confirming..."
                     icon={<Search className="h-4 w-4" />}
                     onConfirmAction={onPlanSubmit}
-                    className="rounded-2xl bg-gradient-to-r from-purple-600 to-orange-500 px-4 py-3 text-sm font-bold text-white shadow-lg shadow-purple-900/30 hover:opacity-95"
+                    className="rounded-2xl bg-gradient-to-r from-emerald-600 via-emerald-500 to-teal-500 px-4 py-3 text-sm font-bold text-white shadow-lg shadow-emerald-950/40 hover:opacity-95"
                   />
                 </div>
               </div>
 
               {/* Quick Corridor Pills */}
-              <div className="mt-4 flex flex-wrap items-center gap-1.5 border-t border-white/10 pt-3">
-                <span className="text-[11px] font-semibold text-slate-400">
+              <div className="mt-4 flex flex-wrap items-center gap-1.5 border-t border-emerald-400/15 pt-3">
+                <span className="text-[11px] font-semibold text-emerald-200/65">
                   Quick:
                 </span>
                 {QUICK_CORRIDORS.map((corridor) => (
@@ -343,7 +343,7 @@ export const HeroPlanner: React.FC<HeroPlannerProps> = ({
                       onChangeOrigin(corridor.from);
                       onChangeDestination(corridor.to);
                     }}
-                    className="rounded-full border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] font-medium text-slate-200 transition-colors hover:border-purple-400 hover:bg-purple-500/20"
+                    className="rounded-full border border-emerald-400/25 bg-emerald-950/40 px-2.5 py-1 text-[11px] font-medium text-emerald-100 transition-colors hover:border-emerald-400 hover:bg-emerald-700/40"
                   >
                     {corridor.label}
                   </button>
@@ -362,14 +362,14 @@ export const HeroPlanner: React.FC<HeroPlannerProps> = ({
                 <span className="text-xs font-extrabold uppercase tracking-wider text-white">
                   Popular Pune Destinations
                 </span>
-                <span className="rounded-full bg-orange-500/20 px-2.5 py-0.5 text-[10px] font-bold text-orange-300">
+                <span className="rounded-full border border-emerald-400/30 bg-emerald-500/20 px-2.5 py-0.5 text-[10px] font-bold text-emerald-200">
                   Tap photo for Live Map route
                 </span>
               </div>
               <button
                 type="button"
                 onClick={() => onNavigate('darshan')}
-                className="inline-flex items-center gap-0.5 text-xs font-semibold text-purple-300 hover:text-white"
+                className="inline-flex items-center gap-0.5 text-xs font-semibold text-emerald-300 hover:text-white"
               >
                 <span>View Darshan</span>
                 <ChevronRight className="h-3.5 w-3.5" />
@@ -393,8 +393,8 @@ export const HeroPlanner: React.FC<HeroPlannerProps> = ({
                     onClick={() => onTapDestinationPhoto(place.id)}
                     className={`group relative h-36 overflow-hidden rounded-2xl border text-left transition-all duration-300 hover:-translate-y-1 hover:shadow-xl active:scale-95 ${
                       isActive
-                        ? 'border-orange-400 ring-2 ring-orange-400/50'
-                        : 'border-white/15 hover:border-purple-400'
+                        ? 'border-emerald-400 ring-2 ring-emerald-400/50'
+                        : 'border-emerald-300/20 hover:border-emerald-400'
                     }`}
                     title={`Tap to open live route from current location to ${place.title}`}
                   >
@@ -403,10 +403,10 @@ export const HeroPlanner: React.FC<HeroPlannerProps> = ({
                       alt={place.title}
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/35 to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#03120c]/95 via-[#03120c]/35 to-transparent" />
 
                     {/* Top Distance Badge */}
-                    <span className="absolute right-2 top-2 inline-flex items-center gap-1 rounded-full bg-slate-950/75 px-2 py-0.5 text-[10px] font-bold text-emerald-300 backdrop-blur-xs">
+                    <span className="absolute right-2 top-2 inline-flex items-center gap-1 rounded-full bg-[#04140e]/80 px-2 py-0.5 text-[10px] font-bold text-emerald-300 backdrop-blur-xs">
                       <Navigation className="h-2.5 w-2.5" />
                       {distKm} km
                     </span>
@@ -416,7 +416,7 @@ export const HeroPlanner: React.FC<HeroPlannerProps> = ({
                       <div className="truncate font-display text-xs font-extrabold text-white">
                         {place.title}
                       </div>
-                      <div className="truncate text-[10px] font-medium text-slate-300">
+                      <div className="truncate text-[10px] font-medium text-emerald-100/80">
                         {place.subtitle}
                       </div>
                     </div>
@@ -426,50 +426,50 @@ export const HeroPlanner: React.FC<HeroPlannerProps> = ({
             </div>
           </div>
 
-          {/* Bottom-Right Glass Highlights Strip (inspired by template's 4-feature strip) */}
+          {/* Bottom-Right Glass Highlights Strip */}
           <div className="lg:col-span-5">
-            <div className="grid grid-cols-2 gap-3 rounded-3xl border border-white/15 bg-slate-950/65 p-4 backdrop-blur-xl sm:grid-cols-4">
+            <div className="grid grid-cols-2 gap-3 rounded-3xl border border-emerald-400/20 bg-[#051a12]/70 p-4 backdrop-blur-xl sm:grid-cols-4">
               <div className="text-center">
-                <div className="mx-auto flex h-9 w-9 items-center justify-center rounded-xl bg-purple-500/20 text-purple-300">
+                <div className="mx-auto flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500/20 text-emerald-300">
                   <TrainFront className="h-4 w-4" />
                 </div>
                 <div className="mt-2 text-xs font-bold text-white">
                   Pune Metro
                 </div>
-                <div className="text-[10px] text-slate-400">
-                  Purple &amp; Aqua
+                <div className="text-[10px] text-emerald-200/70">
+                  Rapid Corridors
                 </div>
               </div>
               <div className="text-center">
-                <div className="mx-auto flex h-9 w-9 items-center justify-center rounded-xl bg-orange-500/20 text-orange-300">
+                <div className="mx-auto flex h-9 w-9 items-center justify-center rounded-xl bg-teal-500/20 text-teal-300">
                   <Bus className="h-4 w-4" />
                 </div>
                 <div className="mt-2 text-xs font-bold text-white">
                   PMPML &amp; Auto
                 </div>
-                <div className="text-[10px] text-slate-400">
+                <div className="text-[10px] text-emerald-200/70">
                   Lowest Fares
                 </div>
               </div>
               <div className="text-center">
-                <div className="mx-auto flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500/20 text-emerald-300">
+                <div className="mx-auto flex h-9 w-9 items-center justify-center rounded-xl bg-green-500/20 text-green-300">
                   <Route className="h-4 w-4" />
                 </div>
                 <div className="mt-2 text-xs font-bold text-white">
                   Live GPS Map
                 </div>
-                <div className="text-[10px] text-slate-400">
+                <div className="text-[10px] text-emerald-200/70">
                   Off-Route Alerts
                 </div>
               </div>
               <div className="text-center">
-                <div className="mx-auto flex h-9 w-9 items-center justify-center rounded-xl bg-sky-500/20 text-sky-300">
+                <div className="mx-auto flex h-9 w-9 items-center justify-center rounded-xl bg-amber-500/20 text-amber-300">
                   <ShieldCheck className="h-4 w-4" />
                 </div>
                 <div className="mt-2 text-xs font-bold text-white">
                   Weather-Smart
                 </div>
-                <div className="text-[10px] text-slate-400">
+                <div className="text-[10px] text-emerald-200/70">
                   Rain &amp; Heat Sync
                 </div>
               </div>
@@ -477,31 +477,31 @@ export const HeroPlanner: React.FC<HeroPlannerProps> = ({
           </div>
         </div>
 
-        {/* Bottom Stats Bar (inspired by template footer metrics) */}
-        <div className="mt-8 grid grid-cols-2 gap-4 border-t border-white/10 pt-5 text-center sm:grid-cols-4 sm:text-left">
+        {/* Bottom Stats Bar */}
+        <div className="mt-8 grid grid-cols-2 gap-4 border-t border-emerald-400/15 pt-5 text-center sm:grid-cols-4 sm:text-left">
           <div>
             <div className="font-display text-xl font-extrabold text-white">
               20+
             </div>
-            <div className="text-xs text-slate-400">Pune Metro Stations</div>
+            <div className="text-xs text-emerald-200/70">Pune Metro Stations</div>
           </div>
           <div>
             <div className="font-display text-xl font-extrabold text-white">
               7 Modes
             </div>
-            <div className="text-xs text-slate-400">Multimodal Comparison</div>
+            <div className="text-xs text-emerald-200/70">Multimodal Comparison</div>
           </div>
           <div>
             <div className="font-display text-xl font-extrabold text-white">
               3 Circuits
             </div>
-            <div className="text-xs text-slate-400">Pune Darshan Live Stops</div>
+            <div className="text-xs text-emerald-200/70">Pune Darshan Live Stops</div>
           </div>
           <div>
-            <div className="font-display text-xl font-extrabold text-orange-300">
+            <div className="font-display text-xl font-extrabold text-emerald-300">
               Live GPS
             </div>
-            <div className="text-xs text-slate-400">Real-Time Pune Routing</div>
+            <div className="text-xs text-emerald-200/70">Real-Time Pune Routing</div>
           </div>
         </div>
       </div>

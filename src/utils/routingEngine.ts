@@ -403,7 +403,7 @@ export function generateMultimodalRoutes(
         ? `Board ${originMetro.stop.line} at ${originMetro.stop.name}, interchange at Civil Court to ${destMetro.stop.line}, exit at ${destMetro.stop.name}`
         : `Board ${originMetro.stop.line} at ${originMetro.stop.name} for ${metroSeq.stopsCount} stops to ${destMetro.stop.name}`,
       coordinates: metroSeq.coords,
-      color: '#6D28D9',
+      color: '#047857',
       isCovered: true,
     });
 

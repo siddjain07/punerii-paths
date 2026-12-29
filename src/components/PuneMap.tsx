@@ -112,21 +112,21 @@ export const PuneMap: React.FC<PuneMapProps> = ({
     if (!showMetroLines) return;
 
     L.polyline(PURPLE_LINE_COORDS, {
-      color: '#7C3AED',
+      color: '#059669',
       weight: 4,
-      opacity: 0.38,
+      opacity: 0.42,
       dashArray: '6, 6',
     })
-      .bindPopup('<strong>Pune Metro Purple Line</strong><br/>PCMC ↔ Swargate')
+      .bindPopup('<strong>Pune Metro Corridor 1 (PCMC ↔ Swargate)</strong>')
       .addTo(group);
 
     L.polyline(AQUA_LINE_COORDS, {
-      color: '#0284C7',
+      color: '#0D9488',
       weight: 4,
-      opacity: 0.38,
+      opacity: 0.42,
       dashArray: '6, 6',
     })
-      .bindPopup('<strong>Pune Metro Aqua Line</strong><br/>Vanaz ↔ Ramwadi')
+      .bindPopup('<strong>Pune Metro Corridor 2 (Vanaz ↔ Ramwadi)</strong>')
       .addTo(group);
   }, [showMetroLines]);
 
@@ -182,7 +182,7 @@ export const PuneMap: React.FC<PuneMapProps> = ({
       const icon = L.divIcon({
         className: 'custom-div-icon',
         html: `<div style="display:flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:9999px;background:${
-          isMetro ? '#6D28D9' : '#EA580C'
+          isMetro ? '#047857' : '#EA580C'
         };color:#fff;font-weight:800;font-size:11px;border:2px solid #fff;box-shadow:0 2px 6px rgba(15,23,42,0.3);">${
           isMetro ? 'M' : 'B'
         }</div>`,
@@ -209,7 +209,7 @@ export const PuneMap: React.FC<PuneMapProps> = ({
 
     const originIcon = L.divIcon({
       className: 'custom-div-icon',
-      html: `<div style="width:16px;height:16px;border-radius:9999px;background:#6D28D9;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,0.35);"></div>`,
+      html: `<div style="width:16px;height:16px;border-radius:9999px;background:#047857;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,0.35);"></div>`,
       iconSize: [16, 16],
       iconAnchor: [8, 8],
     });

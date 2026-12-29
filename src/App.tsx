@@ -467,7 +467,7 @@ export function App() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-white text-slate-900 transition-colors duration-200 dark:bg-slate-950 dark:text-slate-100">
+    <div className="flex min-h-screen flex-col bg-white text-slate-900 transition-colors duration-200 dark:bg-[#04120d] dark:text-slate-100">
       <Header
         activePage={activePage}
         weather={weather}

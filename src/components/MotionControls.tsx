@@ -206,11 +206,11 @@ export function GlidingPillGroup<T extends string | number | null>({
   options,
   activeKey,
   onSelect,
-  containerClassName = 'relative flex items-center rounded-xl bg-slate-100 p-1 dark:bg-slate-800',
-  pillClassName = 'bg-slate-900 dark:bg-purple-600 shadow-sm',
+  containerClassName = 'relative flex items-center rounded-xl bg-emerald-50 p-1 dark:bg-[#071c14]',
+  pillClassName = 'bg-emerald-700 dark:bg-emerald-600 shadow-sm',
   buttonClassName = 'flex-1 rounded-lg px-2.5 py-1.5 text-xs font-semibold',
   activeTextClassName = 'text-white',
-  inactiveTextClassName = 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white',
+  inactiveTextClassName = 'text-slate-600 hover:text-emerald-800 dark:text-emerald-100/80 dark:hover:text-white',
 }: GlidingPillGroupProps<T>) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const itemRefs = useRef<Record<string, HTMLButtonElement | null>>({});
@@ -360,19 +360,19 @@ export const ButtonToProgress: React.FC<ButtonToProgressProps> = ({
         aria-valuenow={percent}
         aria-valuemin={0}
         aria-valuemax={100}
-        className={`relative flex w-full flex-col justify-center overflow-hidden rounded-full border border-purple-300 bg-slate-100 px-3 py-2 transition-all duration-300 dark:border-purple-700 dark:bg-slate-800 ${className}`}
+        className={`relative flex w-full flex-col justify-center overflow-hidden rounded-full border border-emerald-400 bg-emerald-50 px-3 py-2 transition-all duration-300 dark:border-emerald-700 dark:bg-[#082118] ${className}`}
       >
-        <div className="mb-1 flex items-center justify-between text-[11px] font-bold text-slate-800 dark:text-slate-100">
+        <div className="mb-1 flex items-center justify-between text-[11px] font-bold text-slate-800 dark:text-emerald-50">
           <span className="truncate">
             {phase === 'done' ? 'Confirmed!' : progressLabel}
           </span>
-          <span className="ml-2 shrink-0 text-purple-700 dark:text-purple-300">
+          <span className="ml-2 shrink-0 text-emerald-700 dark:text-emerald-300">
             {percent}%
           </span>
         </div>
-        <div className="h-2 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700">
+        <div className="h-2 w-full overflow-hidden rounded-full bg-emerald-200/70 dark:bg-emerald-950">
           <div
-            className="h-full rounded-full bg-gradient-to-r from-purple-700 via-purple-500 to-orange-500 transition-[width] duration-75"
+            className="h-full rounded-full bg-gradient-to-r from-emerald-700 via-emerald-500 to-teal-400 transition-[width] duration-75"
             style={{ width: `${percent}%` }}
           />
         </div>
@@ -416,7 +416,7 @@ export const VelocityTiltSlider: React.FC<VelocityTiltSliderProps> = ({
   formatValue,
   minLabel,
   maxLabel,
-  badgeColorClass = 'bg-purple-700 text-white',
+  badgeColorClass = 'bg-emerald-700 text-white',
   onChange,
 }) => {
   const [tiltDeg, setTiltDeg] = useState(0);

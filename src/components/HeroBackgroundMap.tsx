@@ -77,14 +77,14 @@ export const HeroBackgroundMap: React.FC<HeroBackgroundMapProps> = ({
 
     // Subtle Pune Metro backbone lines
     L.polyline(PURPLE_LINE_COORDS, {
-      color: '#A855F7',
+      color: '#10B981',
       weight: 3,
       opacity: 0.45,
       dashArray: '5, 7',
     }).addTo(group);
 
     L.polyline(AQUA_LINE_COORDS, {
-      color: '#38BDF8',
+      color: '#14B8A6',
       weight: 3,
       opacity: 0.45,
       dashArray: '5, 7',

@@ -84,7 +84,7 @@
 }
 
 .dark .leaflet-container {
-  background: #0f172a;
+  background: #051610;
 }
 
 /* Night mode styling for OpenStreetMap tiles without losing route marker colors */
@@ -94,28 +94,28 @@
 
 .dark .leaflet-popup-content-wrapper,
 .dark .leaflet-popup-tip {
-  background: #0f172a;
-  color: #f1f5f9;
-  border: 1px solid #334155;
+  background: #071b13;
+  color: #ecfdf5;
+  border: 1px solid #065f46;
 }
 
 .dark .leaflet-control-zoom a {
-  background-color: #1e293b;
-  color: #f1f5f9;
-  border-color: #334155;
+  background-color: #0b261b;
+  color: #ecfdf5;
+  border-color: #065f46;
 }
 
 .dark .leaflet-control-zoom a:hover {
-  background-color: #334155;
+  background-color: #064e3b;
 }
 
 .dark .leaflet-control-attribution {
-  background: rgba(15, 23, 42, 0.75) !important;
-  color: #94a3b8 !important;
+  background: rgba(4, 18, 13, 0.8) !important;
+  color: #a7f3d0 !important;
 }
 
 .dark .leaflet-control-attribution a {
-  color: #c4b5fd !important;
+  color: #34d399 !important;
 }
 
 .custom-div-icon {
@@ -125,5 +125,5 @@
 
 /* Range slider styling */
 input[type="range"] {
-  accent-color: #6d28d9;
+  accent-color: #059669;
 }

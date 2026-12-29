@@ -93,13 +93,13 @@ export const LiveNavigationSection: React.FC<LiveNavigationSectionProps> = ({
   return (
     <section
       id="navigation"
-      className="border-y border-slate-200 bg-slate-50/70 py-14 dark:border-slate-800 dark:bg-slate-900/40"
+      className="border-y border-slate-200 bg-slate-50/70 py-14 dark:border-emerald-800/60 dark:bg-[#071c14]/40"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="mb-6 flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
-            <span className="text-xs font-bold uppercase tracking-widest text-purple-700 dark:text-purple-400">
+            <span className="text-xs font-bold uppercase tracking-widest text-emerald-700 dark:text-emerald-400">
               Live Navigation &amp; GPS Tracking
             </span>
             <h2 className="mt-1 font-display text-2xl font-extrabold text-slate-900 dark:text-white sm:text-3xl">
@@ -116,8 +116,8 @@ export const LiveNavigationSection: React.FC<LiveNavigationSectionProps> = ({
               onClick={onToggleMetroLines}
               className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-bold transition-colors ${
                 showMetroLines
-                  ? 'border-purple-300 bg-purple-50 text-purple-800 dark:border-purple-700 dark:bg-purple-950/60 dark:text-purple-300'
-                  : 'border-slate-200 bg-white text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200'
+                  ? 'border-emerald-300 bg-emerald-50 text-emerald-800 dark:border-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300'
+                  : 'border-slate-200 bg-white text-slate-700 dark:border-emerald-800/80 dark:bg-[#071c14] dark:text-slate-200'
               }`}
             >
               <Layers className="h-3.5 w-3.5" />
@@ -127,7 +127,7 @@ export const LiveNavigationSection: React.FC<LiveNavigationSectionProps> = ({
             <button
               type="button"
               onClick={onDetectRealGps}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-700 hover:border-purple-300 hover:text-purple-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-purple-500"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-700 hover:border-emerald-300 hover:text-emerald-700 dark:border-emerald-800/80 dark:bg-[#071c14] dark:text-slate-200 dark:hover:border-emerald-500"
             >
               <LocateFixed className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
               <span>Sync Real GPS</span>
@@ -141,14 +141,14 @@ export const LiveNavigationSection: React.FC<LiveNavigationSectionProps> = ({
                 holdingLabel="Starting GPS..."
                 confirmedLabel="Tracking Live!"
                 icon={<Navigation className="h-4 w-4" />}
-                className="inline-flex items-center rounded-xl bg-gradient-to-r from-purple-700 to-orange-500 px-4 py-2 text-xs font-bold text-white shadow-md shadow-purple-700/20 hover:opacity-95 disabled:opacity-50"
+                className="inline-flex items-center rounded-xl bg-gradient-to-r from-emerald-700 via-emerald-600 to-teal-500 px-4 py-2 text-xs font-bold text-white shadow-md shadow-emerald-700/20 hover:opacity-95 disabled:opacity-50"
               />
             ) : (
               <div className="flex items-center gap-2">
                 <SquashToggleButton
                   type="button"
                   onClick={onPauseResume}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-3.5 py-2 text-xs font-bold text-white hover:bg-purple-700"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-3.5 py-2 text-xs font-bold text-white hover:bg-emerald-700"
                 >
                   {navState.isPaused ? (
                     <>
@@ -211,7 +211,7 @@ export const LiveNavigationSection: React.FC<LiveNavigationSectionProps> = ({
         )}
 
         {/* Changeable Default Route Bar on Live Map */}
-        <div className="mb-5 grid grid-cols-1 gap-2.5 rounded-2xl border border-slate-200 bg-white p-3 shadow-xs dark:border-slate-800 dark:bg-slate-900 md:grid-cols-3">
+        <div className="mb-5 grid grid-cols-1 gap-2.5 rounded-2xl border border-slate-200 bg-white p-3 shadow-xs dark:border-emerald-800/60 dark:bg-[#071c14] md:grid-cols-3">
           <div>
             <label
               htmlFor="nav-origin-select"
@@ -223,7 +223,7 @@ export const LiveNavigationSection: React.FC<LiveNavigationSectionProps> = ({
               id="nav-origin-select"
               value={originId}
               onChange={(e) => onChangeOrigin(e.target.value)}
-              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-900 focus:border-purple-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-900 focus:border-emerald-500 focus:outline-none dark:border-emerald-800/80 dark:bg-[#0b261c] dark:text-slate-100"
             >
               {locations.map((loc) => (
                 <option key={loc.id} value={loc.id}>
@@ -244,7 +244,7 @@ export const LiveNavigationSection: React.FC<LiveNavigationSectionProps> = ({
               id="nav-dest-select"
               value={destinationId}
               onChange={(e) => onChangeDestination(e.target.value)}
-              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-900 focus:border-orange-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-900 focus:border-orange-500 focus:outline-none dark:border-emerald-800/80 dark:bg-[#0b261c] dark:text-slate-100"
             >
               {locations.map((loc) => (
                 <option key={loc.id} value={loc.id}>
@@ -265,7 +265,7 @@ export const LiveNavigationSection: React.FC<LiveNavigationSectionProps> = ({
               id="nav-route-select"
               value={route?.id ?? ''}
               onChange={(e) => onSelectRoute(e.target.value)}
-              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-purple-700 focus:border-purple-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-purple-300"
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-emerald-700 focus:border-emerald-500 focus:outline-none dark:border-emerald-800/80 dark:bg-[#0b261c] dark:text-emerald-300"
             >
               {allRoutes.map((r) => (
                 <option key={r.id} value={r.id}>
@@ -280,7 +280,7 @@ export const LiveNavigationSection: React.FC<LiveNavigationSectionProps> = ({
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           {/* Interactive Map */}
           <div className="lg:col-span-8">
-            <div className="relative overflow-hidden rounded-3xl bg-white p-2 shadow-md dark:border dark:border-slate-800 dark:bg-slate-900">
+            <div className="relative overflow-hidden rounded-3xl bg-white p-2 shadow-md dark:border dark:border-emerald-800/60 dark:bg-[#071c14]">
               <PuneMap
                 route={route}
                 originCoords={originCoords}
@@ -298,12 +298,12 @@ export const LiveNavigationSection: React.FC<LiveNavigationSectionProps> = ({
               <div className="mt-2 flex flex-wrap items-center justify-between gap-2 px-2 pb-1 text-[11px] font-medium text-slate-600 dark:text-slate-300">
                 <div className="flex flex-wrap items-center gap-3">
                   <span className="inline-flex items-center gap-1.5">
-                    <span className="h-2.5 w-2.5 rounded-full bg-purple-700" />
-                    Metro Purple Line
+                    <span className="h-2.5 w-2.5 rounded-full bg-emerald-600" />
+                    Metro Line 1 (PCMC–Swargate)
                   </span>
                   <span className="inline-flex items-center gap-1.5">
-                    <span className="h-2.5 w-2.5 rounded-full bg-sky-600" />
-                    Metro Aqua Line
+                    <span className="h-2.5 w-2.5 rounded-full bg-teal-600" />
+                    Metro Line 2 (Vanaz–Ramwadi)
                   </span>
                   <span className="inline-flex items-center gap-1.5">
                     <span className="h-2.5 w-2.5 rounded-full bg-orange-600" />
@@ -324,13 +324,13 @@ export const LiveNavigationSection: React.FC<LiveNavigationSectionProps> = ({
           {/* Right Live Navigation Drawer */}
           <div className="space-y-4 lg:col-span-4">
             {/* Live Telemetry Card */}
-            <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+            <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-emerald-800/60 dark:bg-[#071c14]">
               <div className="flex items-center justify-between">
                 <span
                   className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-bold ${
                     navState.isActive
                       ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
-                      : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'
+                      : 'bg-slate-100 text-slate-600 dark:bg-[#0b261c] dark:text-slate-300'
                   }`}
                 >
                   <span
@@ -347,8 +347,8 @@ export const LiveNavigationSection: React.FC<LiveNavigationSectionProps> = ({
 
               {/* Distance Remaining & ETA */}
               <div className="mt-4 grid grid-cols-2 gap-3">
-                <div className="rounded-2xl bg-purple-50/70 p-3 dark:bg-purple-950/40">
-                  <div className="flex items-center gap-1 text-[11px] font-semibold text-purple-700 dark:text-purple-300">
+                <div className="rounded-2xl bg-emerald-50/70 p-3 dark:bg-emerald-950/40">
+                  <div className="flex items-center gap-1 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">
                     <Route className="h-3.5 w-3.5" />
                     <span>Distance Left</span>
                   </div>
@@ -371,16 +371,16 @@ export const LiveNavigationSection: React.FC<LiveNavigationSectionProps> = ({
               </div>
 
               {/* Progress Bar */}
-              <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
+              <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-[#0b261c]">
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-purple-700 to-orange-500 transition-all duration-500"
+                  className="h-full rounded-full bg-gradient-to-r from-emerald-700 via-emerald-600 to-teal-500 transition-all duration-500"
                   style={{ width: `${Math.max(4, navState.progressRatio * 100)}%` }}
                 />
               </div>
 
               {/* Current Turn-by-Turn Instruction */}
               {currentLeg && (
-                <div className="mt-4 rounded-2xl border border-slate-200 bg-slate-900 p-4 text-white dark:border-slate-700 dark:bg-slate-950">
+                <div className="mt-4 rounded-2xl border border-slate-200 bg-slate-900 p-4 text-white dark:border-emerald-800/80 dark:bg-[#04120d]">
                   <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-orange-400">
                     <span>
                       Current Leg ({navState.currentStepIndex + 1}/
@@ -417,7 +417,7 @@ export const LiveNavigationSection: React.FC<LiveNavigationSectionProps> = ({
                   type="button"
                   onClick={onAdvanceStep}
                   disabled={!route}
-                  className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-700 hover:border-purple-300 hover:bg-purple-50 hover:text-purple-700 disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-purple-500"
+                  className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-700 hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-700 disabled:opacity-50 dark:border-emerald-800/80 dark:bg-[#0b261c] dark:text-slate-200 dark:hover:border-emerald-500"
                 >
                   Advance GPS +25%
                 </button>
@@ -433,7 +433,7 @@ export const LiveNavigationSection: React.FC<LiveNavigationSectionProps> = ({
             </div>
 
             {/* Nearby Metro Stations & Bus Stops */}
-            <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+            <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-emerald-800/60 dark:bg-[#071c14]">
               <h3 className="font-display text-sm font-extrabold uppercase tracking-wider text-slate-800 dark:text-slate-100">
                 Nearby Metro &amp; PMPML Stops
               </h3>
@@ -441,15 +441,15 @@ export const LiveNavigationSection: React.FC<LiveNavigationSectionProps> = ({
                 {nearbyMetro.slice(0, 2).map(({ stop, distanceKm }) => (
                   <div
                     key={stop.id}
-                    className="flex items-center justify-between rounded-xl bg-purple-50/70 px-3 py-2 text-xs dark:bg-purple-950/40"
+                    className="flex items-center justify-between rounded-xl bg-emerald-50/70 px-3 py-2 text-xs dark:bg-emerald-950/40"
                   >
                     <div className="flex items-center gap-2">
-                      <TrainFront className="h-4 w-4 shrink-0 text-purple-700 dark:text-purple-400" />
+                      <TrainFront className="h-4 w-4 shrink-0 text-emerald-700 dark:text-emerald-400" />
                       <div>
                         <div className="font-bold text-slate-900 dark:text-white">
                           {stop.name}
                         </div>
-                        <div className="text-[11px] text-purple-700 dark:text-purple-300">
+                        <div className="text-[11px] text-emerald-700 dark:text-emerald-300">
                           {stop.line}
                         </div>
                       </div>

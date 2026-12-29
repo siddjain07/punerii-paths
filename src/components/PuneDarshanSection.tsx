@@ -134,7 +134,7 @@ export const PuneDarshanSection: React.FC<PuneDarshanSectionProps> = ({
     ]);
 
     L.polyline(coords, {
-      color: '#6D28D9',
+      color: '#047857',
       weight: 4,
       opacity: 0.75,
       dashArray: '8, 6',
@@ -147,7 +147,7 @@ export const PuneDarshanSection: React.FC<PuneDarshanSectionProps> = ({
         ? '#10B981'
         : isFocused
         ? '#F97316'
-        : '#6D28D9';
+        : '#047857';
 
       const icon = L.divIcon({
         className: 'custom-div-icon',
@@ -168,7 +168,7 @@ export const PuneDarshanSection: React.FC<PuneDarshanSectionProps> = ({
         .bindPopup(
           `<div style="font-size:12px;min-width:190px;">
             <strong>#${stop.stopNumber} ${stop.name}</strong><br/>
-            <span style="color:#6D28D9;font-weight:700;">${stop.arrivalTime} – ${stop.departureTime} (${stop.haltMinutes} min)</span><br/>
+            <span style="color:#047857;font-weight:700;">${stop.arrivalTime} – ${stop.departureTime} (${stop.haltMinutes} min)</span><br/>
             <span>Rate: <strong>${stop.entryRate}</strong></span><br/>
             <span style="color:#475569;">Live GPS: ${stop.coordinates.lat.toFixed(
               4
@@ -255,7 +255,7 @@ export const PuneDarshanSection: React.FC<PuneDarshanSectionProps> = ({
   return (
     <section
       id="darshan"
-      className="border-t border-slate-200 bg-gradient-to-b from-white via-purple-50/35 to-white py-16 dark:border-slate-800 dark:from-slate-950 dark:via-purple-950/20 dark:to-slate-950"
+      className="border-t border-slate-200 bg-gradient-to-b from-white via-emerald-50/35 to-white py-16 dark:border-emerald-800/60 dark:from-slate-950 dark:via-emerald-950/20 dark:to-slate-950"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
@@ -285,21 +285,21 @@ export const PuneDarshanSection: React.FC<PuneDarshanSectionProps> = ({
                 onClick={() => setSelectedTourId(tour.id)}
                 className={`rounded-3xl border p-4 text-left transition-all ${
                   active
-                    ? 'border-purple-600 bg-white shadow-lg ring-2 ring-purple-600/20 dark:border-purple-500 dark:bg-slate-900'
-                    : 'border-slate-200 bg-white/80 hover:border-purple-300 dark:border-slate-800 dark:bg-slate-900/70 dark:hover:border-purple-600'
+                    ? 'border-emerald-600 bg-white shadow-lg ring-2 ring-emerald-600/20 dark:border-emerald-500 dark:bg-[#071c14]'
+                    : 'border-slate-200 bg-white/80 hover:border-emerald-300 dark:border-emerald-800/60 dark:bg-[#071c14]/70 dark:hover:border-emerald-600'
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
                   <span
                     className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
                       active
-                        ? 'bg-purple-700 text-white'
+                        ? 'bg-emerald-700 text-white'
                         : 'bg-orange-100 text-orange-800 dark:bg-orange-950/70 dark:text-orange-300'
                     }`}
                   >
                     {tour.badge}
                   </span>
-                  <span className="font-display text-lg font-extrabold text-purple-700 dark:text-purple-400">
+                  <span className="font-display text-lg font-extrabold text-emerald-700 dark:text-emerald-400">
                     ₹{tour.adultRateInr}
                   </span>
                 </div>
@@ -320,10 +320,10 @@ export const PuneDarshanSection: React.FC<PuneDarshanSectionProps> = ({
         </div>
 
         {/* Selected Tour Timing & Rates Overview Strip */}
-        <div className="mt-6 grid grid-cols-1 gap-4 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900 lg:grid-cols-12">
+        <div className="mt-6 grid grid-cols-1 gap-4 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-emerald-800/60 dark:bg-[#071c14] lg:grid-cols-12">
           {/* Timings */}
-          <div className="rounded-2xl bg-purple-50/70 p-4 dark:bg-purple-950/40 lg:col-span-5">
-            <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-purple-800 dark:text-purple-300">
+          <div className="rounded-2xl bg-emerald-50/70 p-4 dark:bg-emerald-950/40 lg:col-span-5">
+            <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-emerald-800 dark:text-emerald-300">
               <Clock className="h-4 w-4" />
               <span>Darshan Schedule &amp; Timings</span>
             </div>
@@ -336,7 +336,7 @@ export const PuneDarshanSection: React.FC<PuneDarshanSectionProps> = ({
               </div>
               <div>
                 <span className="text-slate-500 dark:text-slate-400">Departure</span>
-                <div className="font-bold text-purple-700 dark:text-purple-400">
+                <div className="font-bold text-emerald-700 dark:text-emerald-400">
                   {selectedTour.departureTime}
                 </div>
               </div>
@@ -481,7 +481,7 @@ export const PuneDarshanSection: React.FC<PuneDarshanSectionProps> = ({
                         ? 'border-orange-400 bg-orange-50/40 shadow-md ring-1 ring-orange-400/30 dark:border-orange-500 dark:bg-orange-950/30'
                         : isBusHere
                         ? 'border-emerald-400 bg-emerald-50/40 shadow-sm dark:border-emerald-600 dark:bg-emerald-950/30'
-                        : 'border-slate-200 bg-white hover:border-purple-300 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-purple-600'
+                        : 'border-slate-200 bg-white hover:border-emerald-300 dark:border-emerald-800/60 dark:bg-[#071c14] dark:hover:border-emerald-600'
                     }`}
                   >
                     <div className="flex flex-wrap items-start justify-between gap-3">
@@ -494,7 +494,7 @@ export const PuneDarshanSection: React.FC<PuneDarshanSectionProps> = ({
                               ? 'bg-orange-500'
                               : isCompleted
                               ? 'bg-slate-400 dark:bg-slate-600'
-                              : 'bg-purple-700'
+                              : 'bg-emerald-700'
                           }`}
                         >
                           {stop.stopNumber}
@@ -511,7 +511,7 @@ export const PuneDarshanSection: React.FC<PuneDarshanSectionProps> = ({
                               </span>
                             )}
                             {!isBusHere && isCompleted && (
-                              <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                              <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-600 dark:bg-[#0b261c] dark:text-slate-300">
                                 <CheckCircle2 className="h-3 w-3" />
                                 Covered
                               </span>
@@ -525,7 +525,7 @@ export const PuneDarshanSection: React.FC<PuneDarshanSectionProps> = ({
 
                       {/* Individual Timing Pill */}
                       <div className="text-right">
-                        <div className="inline-flex items-center gap-1 rounded-lg bg-purple-50 px-2.5 py-1 text-xs font-bold text-purple-800 dark:bg-purple-950/70 dark:text-purple-300">
+                        <div className="inline-flex items-center gap-1 rounded-lg bg-emerald-50 px-2.5 py-1 text-xs font-bold text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300">
                           <Clock className="h-3.5 w-3.5" />
                           {stop.arrivalTime} – {stop.departureTime}
                         </div>
@@ -536,7 +536,7 @@ export const PuneDarshanSection: React.FC<PuneDarshanSectionProps> = ({
                     </div>
 
                     {/* Individual Rate + Live Location Details Grid */}
-                    <div className="mt-3 grid grid-cols-1 gap-2 rounded-xl bg-slate-50/90 p-3 text-xs dark:bg-slate-800/70 sm:grid-cols-3">
+                    <div className="mt-3 grid grid-cols-1 gap-2 rounded-xl bg-slate-50/90 p-3 text-xs dark:bg-[#0b261c]/70 sm:grid-cols-3">
                       <div>
                         <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
                           <IndianRupee className="h-3 w-3 text-orange-500" />
@@ -552,7 +552,7 @@ export const PuneDarshanSection: React.FC<PuneDarshanSectionProps> = ({
 
                       <div>
                         <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-                          <LocateFixed className="h-3 w-3 text-purple-600 dark:text-purple-400" />
+                          <LocateFixed className="h-3 w-3 text-emerald-600 dark:text-emerald-400" />
                           Individual Live Location
                         </span>
                         <div className="mt-0.5 font-mono text-[11px] font-bold text-slate-900 dark:text-white">
@@ -566,7 +566,7 @@ export const PuneDarshanSection: React.FC<PuneDarshanSectionProps> = ({
 
                       <div>
                         <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-                          <TrainFront className="h-3 w-3 text-purple-600 dark:text-purple-400" />
+                          <TrainFront className="h-3 w-3 text-emerald-600 dark:text-emerald-400" />
                           Nearest Metro
                         </span>
                         <div className="mt-0.5 font-semibold text-slate-800 dark:text-slate-200">
@@ -586,7 +586,7 @@ export const PuneDarshanSection: React.FC<PuneDarshanSectionProps> = ({
                         className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold transition-colors ${
                           isFocused
                             ? 'border-orange-500 bg-orange-500 text-white'
-                            : 'border-slate-200 bg-white text-slate-700 hover:border-purple-300 hover:text-purple-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-purple-500'
+                            : 'border-slate-200 bg-white text-slate-700 hover:border-emerald-300 hover:text-emerald-700 dark:border-emerald-800/80 dark:bg-[#0b261c] dark:text-slate-200 dark:hover:border-emerald-500'
                         }`}
                       >
                         <Crosshair className="h-3.5 w-3.5" />
@@ -598,7 +598,7 @@ export const PuneDarshanSection: React.FC<PuneDarshanSectionProps> = ({
                           e.stopPropagation();
                           onSelectStopAsDestination(stop.locationId);
                         }}
-                        className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-3 py-1.5 text-xs font-bold text-white hover:bg-purple-700 dark:bg-purple-600 dark:hover:bg-purple-500"
+                        className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-3 py-1.5 text-xs font-bold text-white hover:bg-emerald-700 dark:bg-emerald-600 dark:hover:bg-emerald-500"
                       >
                         <Navigation className="h-3.5 w-3.5" />
                         <span>Plan Route to Stop</span>
@@ -613,16 +613,16 @@ export const PuneDarshanSection: React.FC<PuneDarshanSectionProps> = ({
           {/* Right: Sticky Live Pune Darshan Circuit Map & Focused Stop Inspector */}
           <div className="lg:col-span-5">
             <div className="sticky top-20 space-y-4">
-              <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white p-2 shadow-md dark:border-slate-800 dark:bg-slate-900">
+              <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white p-2 shadow-md dark:border-emerald-800/60 dark:bg-[#071c14]">
                 <div
                   ref={mapContainerRef}
-                  className="h-[420px] w-full rounded-2xl border border-slate-100 dark:border-slate-800"
+                  className="h-[420px] w-full rounded-2xl border border-slate-100 dark:border-emerald-800/60"
                   aria-label="Pune Darshan Live Stop Map"
                 />
                 <div className="mt-2 flex flex-wrap items-center justify-between gap-2 px-2 pb-1 text-[11px] font-medium text-slate-600 dark:text-slate-300">
                   <div className="flex flex-wrap items-center gap-3">
                     <span className="inline-flex items-center gap-1">
-                      <span className="h-2.5 w-2.5 rounded-full bg-purple-700" />
+                      <span className="h-2.5 w-2.5 rounded-full bg-emerald-700" />
                       Darshan Stop
                     </span>
                     <span className="inline-flex items-center gap-1">
@@ -641,7 +641,7 @@ export const PuneDarshanSection: React.FC<PuneDarshanSectionProps> = ({
               </div>
 
               {/* Individual Focused Stop Inspector Card */}
-              <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+              <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-emerald-800/60 dark:bg-[#071c14]">
                 <div className="flex items-start justify-between gap-2">
                   <div>
                     <span className="text-[11px] font-bold uppercase tracking-wider text-orange-600 dark:text-orange-400">
@@ -651,13 +651,13 @@ export const PuneDarshanSection: React.FC<PuneDarshanSectionProps> = ({
                       {focusedStop.name}
                     </h4>
                   </div>
-                  <span className="rounded-xl bg-purple-50 px-2.5 py-1 text-xs font-bold text-purple-800 dark:bg-purple-950/70 dark:text-purple-300">
+                  <span className="rounded-xl bg-emerald-50 px-2.5 py-1 text-xs font-bold text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300">
                     {focusedStop.arrivalTime}
                   </span>
                 </div>
 
                 <div className="mt-3 space-y-2 text-xs text-slate-600 dark:text-slate-300">
-                  <div className="flex items-center justify-between rounded-xl bg-slate-50 px-3 py-2 dark:bg-slate-800/80">
+                  <div className="flex items-center justify-between rounded-xl bg-slate-50 px-3 py-2 dark:bg-[#0b261c]/80">
                     <span className="inline-flex items-center gap-1.5 font-semibold">
                       <MapPin className="h-3.5 w-3.5 text-orange-500" />
                       Exact Live Coordinates
@@ -667,21 +667,21 @@ export const PuneDarshanSection: React.FC<PuneDarshanSectionProps> = ({
                       {focusedStop.coordinates.lng.toFixed(4)}
                     </span>
                   </div>
-                  <div className="flex items-center justify-between rounded-xl bg-slate-50 px-3 py-2 dark:bg-slate-800/80">
+                  <div className="flex items-center justify-between rounded-xl bg-slate-50 px-3 py-2 dark:bg-[#0b261c]/80">
                     <span className="font-semibold">Distance from Your GPS</span>
                     <span className="font-bold text-emerald-700 dark:text-emerald-400">
                       {haversineKm(userPosition, focusedStop.coordinates).toFixed(2)} km
                     </span>
                   </div>
-                  <div className="flex items-center justify-between rounded-xl bg-slate-50 px-3 py-2 dark:bg-slate-800/80">
+                  <div className="flex items-center justify-between rounded-xl bg-slate-50 px-3 py-2 dark:bg-[#0b261c]/80">
                     <span className="font-semibold">Stop Entry / Rate</span>
                     <span className="font-bold text-slate-900 dark:text-white">
                       {focusedStop.entryRate}
                     </span>
                   </div>
-                  <div className="flex items-center justify-between rounded-xl bg-slate-50 px-3 py-2 dark:bg-slate-800/80">
+                  <div className="flex items-center justify-between rounded-xl bg-slate-50 px-3 py-2 dark:bg-[#0b261c]/80">
                     <span className="font-semibold">Darshan Halt Window</span>
-                    <span className="font-bold text-purple-700 dark:text-purple-400">
+                    <span className="font-bold text-emerald-700 dark:text-emerald-400">
                       {focusedStop.arrivalTime} – {focusedStop.departureTime} (
                       {focusedStop.haltMinutes} min)
                     </span>
@@ -696,7 +696,7 @@ export const PuneDarshanSection: React.FC<PuneDarshanSectionProps> = ({
                     onConfirmAction={() =>
                       onSelectStopAsDestination(focusedStop.locationId)
                     }
-                    className="rounded-2xl bg-gradient-to-r from-purple-700 to-orange-500 px-4 py-3 text-xs font-bold text-white shadow-md shadow-purple-700/20 hover:opacity-95"
+                    className="rounded-2xl bg-gradient-to-r from-emerald-700 via-emerald-600 to-teal-500 px-4 py-3 text-xs font-bold text-white shadow-md shadow-emerald-700/20 hover:opacity-95"
                   />
                 </div>
               </div>

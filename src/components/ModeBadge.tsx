@@ -24,10 +24,10 @@ export const MODE_META: Record<
   metro: {
     label: 'Pune Metro',
     shortLabel: 'Metro',
-    bgClass: 'bg-purple-50 dark:bg-purple-950/60',
-    textClass: 'text-purple-700 dark:text-purple-300',
-    borderClass: 'border-purple-200 dark:border-purple-800',
-    hex: '#6D28D9',
+    bgClass: 'bg-emerald-50 dark:bg-emerald-950/60',
+    textClass: 'text-emerald-700 dark:text-emerald-300',
+    borderClass: 'border-emerald-200 dark:border-emerald-800',
+    hex: '#047857',
   },
   bus: {
     label: 'PMPML Bus',
@@ -64,10 +64,10 @@ export const MODE_META: Record<
   car: {
     label: 'Personal Vehicle',
     shortLabel: 'Car',
-    bgClass: 'bg-indigo-50 dark:bg-indigo-950/60',
-    textClass: 'text-indigo-800 dark:text-indigo-300',
-    borderClass: 'border-indigo-200 dark:border-indigo-800',
-    hex: '#3730A3',
+    bgClass: 'bg-lime-50 dark:bg-lime-950/50',
+    textClass: 'text-lime-800 dark:text-lime-300',
+    borderClass: 'border-lime-300 dark:border-lime-800',
+    hex: '#3F6212',
   },
   bike: {
     label: 'Bike / Two-Wheeler',
